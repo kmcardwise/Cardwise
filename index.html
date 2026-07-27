@@ -483,6 +483,7 @@ const DB={load(k,d){try{return JSON.parse(localStorage.getItem("cw_"+k))??d}catc
    Leave blank ("") to keep the per-user key flow (for testing).
    ═══════════════════════════════════════════════════════════════ */
 const BAKED_GEMINI="AQ.Ab8RN6KzC5iDO2M2A7sJIQI2JtmpOf4ewBrJO1mMeFlmAwN23w";
+
 /* ═══════════════════════════════════════════════════════════════
    LIVE CARD BACKEND (Netlify function + Tavily + Groq + cache).
    Leave as-is if you deployed the function alongside this app on the
@@ -552,7 +553,7 @@ function persist(){DB.save("wallet",wallet);DB.save("txns",txns);DB.save("rates"
    ═══════════════════════════════════════════════════════════════ */
 const BAKED_SUPABASE={
   url:"https://kucgluzgytvakwczpfhn.supabase.co",
-  key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc"
+key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc" 
 };
 let sb=null, cloudUser=null, pushTimer=null, cloudReady=false;
 function cloudCfg(){
@@ -960,6 +961,7 @@ function startBilling(ids){
     </div>`;
   }).join("");
   openModal("m-add");
+  closeModal("m-fetch");
   setTimeout(()=>{const f=document.querySelector("#add-list .bday");if(f)f.focus();},100);
 }
 function confirmBilling(){
