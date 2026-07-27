@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CardWise">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#EEEFF1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F3F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0F" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FBFAF8'/%3E%3Crect x='34' y='58' width='112' height='74' rx='12' fill='%234F46E5'/%3E%3Crect x='34' y='74' width='112' height='13' fill='%231a1400'/%3E%3Crect x='48' y='104' width='34' height='9' rx='4' fill='%231a1400'/%3E%3Ccircle cx='128' cy='112' r='9' fill='%230E9F6E'/%3E%3C/svg%3E">
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22CardWise%22%2C%22short_name%22%3A%22CardWise%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBFAF8%22%2C%22theme_color%22%3A%22%23FBFAF8%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520180%2520180%2527%253E%253Crect%2520width%253D%2527180%2527%2520height%253D%2527180%2527%2520rx%253D%252740%2527%2520fill%253D%2527%25230B1120%2527%252F%253E%253Crect%2520x%253D%252734%2527%2520y%253D%252758%2527%2520width%253D%2527112%2527%2520height%253D%252774%2527%2520rx%253D%252712%2527%2520fill%253D%2527%2523E9B949%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 <title>CardWise</title>
@@ -19,45 +19,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* ---- DEFAULT = DARK GREYISH-SILVER (eye-comfort: soft charcoal, no pure black/white) ---- */
-    --paper:#17181B; --paper2:#1E2024; --card:#232529; --ink:#DDE0E4; --sub:#9FA3AB; --faint:#6C7077;
-    --line:#2E3136; --line2:#3A3E44;
-    /* muted metallic accents on silver */
-    --indigo:#9AA6C4; --indigo-soft:#242833; --indigo-ink:#C3CBE0;   /* Let's Shop */
-    --amethyst:#B0A8C8; --amethyst-soft:#262530; --amethyst-ink:#D2CCE2; /* Cards */
-    /* meaning cues kept, softened so they don't glare on dark */
-    --emerald:#4FBF97; --emerald-soft:#16271F; --emerald-ink:#8FE0C0;  /* money */
-    --ruby:#E86A80; --ruby-soft:#2B1A1E;                                /* caps / delete */
-    --gold:#D8B968; --gold-soft:#2A2417;                                /* winner */
-    --amber:#D6A94E;
+    /* ---- DEFAULT = CRED-STYLE NEAR-BLACK, VIOLET HERO ACCENT ---- */
+    --paper:#0B0B0F; --paper2:#141419; --card:#17171E; --ink:#F2F0F7; --sub:#9B98A8; --faint:#615E70;
+    --line:#232230; --line2:#302E40;
+    /* violet is the single hero accent, used for BOTH primary sections */
+    --indigo:#8B5CF6; --indigo-soft:#1C1630; --indigo-ink:#C4B0FF;   /* Let's Shop -> violet */
+    --amethyst:#A855F7; --amethyst-soft:#20143A; --amethyst-ink:#D8B4FE; /* Cards -> violet */
+    /* whisper-quiet meaning cues */
+    --emerald:#3DD68C; --emerald-soft:#0F241B; --emerald-ink:#7FE8B6;  /* money */
+    --ruby:#F4557A; --ruby-soft:#2A1420;                                /* caps / delete */
+    --gold:#C9A227; --gold-soft:#221D10;                                /* winner (subtle) */
+    --amber:#E0B84B;
     --jade:var(--emerald); --rose:var(--ruby);
-    --r:14px; --r-lg:20px;
+    --r:16px; --r-lg:22px;
     --green:var(--emerald); --red:var(--ruby); --blue:var(--indigo);
     --dim:var(--faint); --bg:var(--paper); --panel:var(--card); --panel2:var(--paper2);
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
-    --glow:0 0 0 1px rgba(216,185,104,.4), 0 10px 32px rgba(216,185,104,.16);
-    --grad-win:linear-gradient(135deg,#26251C,#2E2A1B);
-    --grad-tot:linear-gradient(135deg,#232529,#31353C);
-    --nav-bg:rgba(23,24,27,.82);
+    /* deeper, softer shadows for the floating-card CRED depth */
+    --shadow:0 2px 6px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
+    --glow:0 0 0 1px rgba(139,92,246,.5), 0 12px 40px rgba(139,92,246,.28);
+    --grad-win:linear-gradient(135deg,#1C1630,#241842);
+    --grad-tot:linear-gradient(135deg,#17171E,#241842);
+    --nav-bg:rgba(11,11,15,.85);
+    --bg-texture:
+      radial-gradient(60% 45% at 15% 0%, rgba(139,92,246,.14), transparent 70%),
+      radial-gradient(55% 40% at 100% 30%, rgba(168,85,247,.10), transparent 65%),
+      radial-gradient(70% 50% at 50% 100%, rgba(124,58,237,.08), transparent 70%);
     --font-d:"Space Grotesk",-apple-system,sans-serif;
     --font-b:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   }
   @media (prefers-color-scheme: light){
     :root{
-      /* ---- DAYTIME LIGHT: soft warm-grey paper, same muted accents ---- */
-      --paper:#EEEFF1; --paper2:#F7F8F9; --card:#FFFFFF; --ink:#25282C; --sub:#5A5F66; --faint:#9297A0;
-      --line:#E1E3E6; --line2:#D4D7DB;
-      --indigo:#5B67A8; --indigo-soft:#EBEDF4; --indigo-ink:#3C4677;
-      --amethyst:#6E6690; --amethyst-soft:#EEEDF5; --amethyst-ink:#4A4468;
+      /* ---- DAYTIME LIGHT fallback: clean off-white, same violet hero ---- */
+      --paper:#F4F3F7; --paper2:#FBFAFD; --card:#FFFFFF; --ink:#1A1826; --sub:#5C5870; --faint:#928EA6;
+      --line:#E7E5EE; --line2:#DAD7E4;
+      --indigo:#7C3AED; --indigo-soft:#F0EBFE; --indigo-ink:#5B21B6;
+      --amethyst:#9333EA; --amethyst-soft:#F3E9FE; --amethyst-ink:#6B21A8;
       --emerald:#0E9F73; --emerald-soft:#E3F4EC; --emerald-ink:#0A6B4E;
       --ruby:#D63A57; --ruby-soft:#FBE7EB;
-      --gold:#B08D2E; --gold-soft:#F6EFD9;
-      --amber:#9A6E1E;
-      --shadow:0 1px 2px rgba(30,32,36,.05), 0 10px 28px rgba(30,32,36,.08);
-      --glow:0 0 0 1px rgba(176,141,46,.4), 0 10px 30px rgba(176,141,46,.18);
-      --grad-win:linear-gradient(135deg,#FFFFFF,#F6EFD9);
-      --grad-tot:linear-gradient(135deg,#25282C,#3C4149);
-      --nav-bg:rgba(238,239,241,.85);
+      --gold:#A98A2E; --gold-soft:#F5EFD9;
+      --amber:#8A6E1E;
+      --shadow:0 1px 2px rgba(26,24,38,.05), 0 10px 28px rgba(26,24,38,.08);
+      --glow:0 0 0 1px rgba(124,58,237,.4), 0 10px 30px rgba(124,58,237,.18);
+      --grad-win:linear-gradient(135deg,#FFFFFF,#F0EBFE);
+      --grad-tot:linear-gradient(135deg,#1A1826,#3B2B5E);
+      --nav-bg:rgba(244,243,247,.85);
+      --bg-texture:
+        radial-gradient(60% 45% at 15% 0%, rgba(124,58,237,.06), transparent 70%),
+        radial-gradient(60% 45% at 100% 25%, rgba(147,51,234,.05), transparent 65%);
     }
   }
   :root{
@@ -67,6 +75,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{background:var(--paper);color:var(--ink);font-family:var(--font-b);padding-bottom:88px;min-height:100vh;line-height:1.45;font-size:15px;-webkit-font-smoothing:antialiased;font-feature-settings:"cv02","cv03";letter-spacing:-.01em}
+  body::before{content:"";position:fixed;inset:0;background:var(--bg-texture);background-attachment:fixed;pointer-events:none;z-index:-1}
   .wrap{max-width:540px;margin:0 auto;padding:22px 18px 8px}
   h1{font-family:var(--font-d);font-size:27px;font-weight:600;letter-spacing:-.03em;margin:0 0 3px;line-height:1.1}
   #p-search h1{color:var(--indigo)}
@@ -102,17 +111,17 @@
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
   @media(max-width:520px){.cols{grid-template-columns:1fr;gap:20px}}
   .col h4{font-family:var(--font-d);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin:0 0 10px;font-weight:600}
-  .col.mine h4{color:var(--gold)}
+  .col.mine h4{color:var(--indigo-ink)}
   .col.mkt h4{color:var(--indigo)}
 
   .rank{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-bottom:9px;position:relative;transition:box-shadow .2s,transform .2s}
-  .rank.top{box-shadow:var(--glow);border:1px solid var(--gold);background:var(--grad-win);transform:translateY(-2px)}
-  .rank.top::before{content:"★";position:absolute;top:10px;right:12px;font-size:13px;color:var(--gold)}
+  .rank.top{box-shadow:var(--glow);border:1px solid var(--indigo);background:var(--grad-win);transform:translateY(-2px)}
+  .rank.top::before{content:"★";position:absolute;top:10px;right:12px;font-size:13px;color:var(--indigo-ink)}
   @media(prefers-reduced-motion:no-preference){.rank.top{animation:rise .4s ease-out}}
   @keyframes rise{from{transform:translateY(4px);box-shadow:var(--shadow)}to{transform:translateY(-2px);box-shadow:var(--glow)}}
   .rank .hd{display:flex;align-items:baseline;gap:9px}
   .rank .pos{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--faint);min-width:14px}
-  .rank.top .pos{color:var(--gold)}
+  .rank.top .pos{color:var(--indigo-ink)}
   .rank.mkt.top{border-color:var(--indigo);background:var(--indigo-soft)}
   .rank.mkt.top::before{color:var(--indigo)}
   .rank.mkt.top .pos{color:var(--indigo)}
@@ -193,7 +202,7 @@
   .sumcard .val span{display:block;font-size:11px;color:var(--jade);margin-top:2px;font-weight:500}
   .sumtot{background:var(--grad-tot);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
   .sumtot .lbl2{font-size:11px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-  .sumtot b{font-family:var(--font-d);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--gold)}
+  .sumtot b{font-family:var(--font-d);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--indigo-ink)}
   .subhead{font-family:var(--font-d);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin:20px 0 10px;font-weight:600}
   .acctbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:12.5px}
   .acctbar .who{color:var(--sub)}
@@ -247,6 +256,22 @@
   .tier .trow{margin-bottom:7px}
   .tier .trow input{margin:0;padding:9px 10px;font-size:13px}
   .tier .trow2{display:flex;align-items:center;gap:6px}
+  .tier .trow3{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .tier .tmini{font-size:11px;color:var(--faint)}
+  .methodask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .methodask .mahead{font-family:var(--font-d);font-size:17px;font-weight:600;margin-bottom:6px}
+  .methodask .masub{font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:16px}
+  .methodask .marow{display:flex;gap:10px}
+  .methodask .marow .btn{flex:1}
+  .shophdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .clearbtn{flex-shrink:0;background:var(--card);border:1px solid var(--line2);color:var(--sub);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;margin-top:4px}
+  .clearbtn:hover{color:var(--ruby);border-color:var(--ruby)}
+  .thread{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+  .tmsg{max-width:82%;padding:10px 13px;border-radius:15px;font-size:14px;line-height:1.45;animation:fade .2s}
+  .tmsg.u{align-self:flex-end;background:var(--indigo);color:#fff;border-bottom-right-radius:5px}
+  .tmsg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:5px}
+  .askdock{position:sticky;bottom:74px;background:var(--paper);padding:8px 0;z-index:5}
+  .tier .tmin{padding:7px 9px}
   .tier .trow2 select{margin:0;padding:8px;font-size:12px;flex:1;min-width:0}
   .tier .trate{margin:0;padding:8px}
   .tier .tdel{background:none;border:none;color:var(--rose);font-size:15px;cursor:pointer;padding:4px}
@@ -271,6 +296,8 @@
   .dfoot{font-size:12px;color:var(--faint);line-height:1.5;margin:0}
   .dsum{font-size:13px;line-height:1.55;color:var(--sub);background:var(--amethyst-soft);border-radius:12px;padding:11px 14px;margin:0 0 14px}
   .dflag{font-size:12px;line-height:1.5;color:var(--amber);background:var(--gold-soft);border:1px solid var(--gold);border-radius:11px;padding:10px 12px;margin:0 0 14px}
+  .dexcl{font-size:12px;line-height:1.5;color:var(--sub);border:1px dashed var(--line2);border-radius:11px;padding:9px 12px;margin:0 0 14px}
+  .dexcl{font-size:12px;line-height:1.5;color:var(--sub);background:var(--paper2);border-radius:11px;padding:10px 12px;margin:0 0 14px}
   .insight{background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:16px}
   .insight .ihead{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:5px}
   .insight .ihead b{color:var(--amber)}
@@ -300,23 +327,19 @@
 
 <div class="page on" id="p-search">
   <div class="wrap">
-    <h1>Let's shop</h1>
-    <p class="tag">Say it plainly. Get the card that saves you the most.</p>
+    <div class="shophdr">
+      <div><h1>Let's shop</h1><p class="tag">Say it plainly. Keep refining — it remembers this purchase until you log it or clear.</p></div>
+      <button class="clearbtn" id="clearbtn" onclick="clearThread()" style="display:none">Clear</button>
+    </div>
     <div id="keyprompt"></div>
-    <div class="askrow">
+    <div id="thread" class="thread"></div>
+    <div id="parsed"></div>
+    <div id="results"></div>
+    <div class="askrow askdock">
       <textarea class="field" id="ask" placeholder="e.g. 2k shoes on amazon" rows="1"></textarea>
       <button class="askbtn" id="askbtn" onclick="ask()">Go</button>
     </div>
-    <div id="parsed"></div>
-    <div id="results"></div>
-    <div id="chat" class="chat" style="display:none"></div>
-    <div id="followrow" style="display:none;margin-top:10px">
-      <div class="askrow">
-        <textarea class="field" id="follow" placeholder="e.g. I get 10% off on Axis, ₹500 cashback on ICICI" rows="1"></textarea>
-        <button class="askbtn" onclick="followUp()">Send</button>
-      </div>
-      <p class="hint" style="margin-top:6px">Add discounts/offers you see — rankings update by total saving.</p>
-    </div>
+    <p class="hint" id="askhint" style="margin-top:6px">Tip: after results, keep typing to refine — "make it ₹5000", "I get 10% off on Axis", "paying by UPI".</p>
   </div>
 </div>
 
@@ -418,6 +441,16 @@
   <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-log')">Cancel</button>
 </div></div>
 
+<div class="modal" id="m-rs"><div class="sheet">
+  <h3 id="rs-title">Upload reward structure</h3>
+  <p class="hint">Upload the card's official reward/T&C PDF. It's read on your device, the structure is extracted, and — if it's newer than what's on file — it updates for everyone using this card. Older documents are rejected in favour of the newest.</p>
+  <input type="file" accept="application/pdf" id="rs-file" class="field" style="padding:10px">
+  <div id="rs-out" style="margin:12px 0"></div>
+  <button class="btn" id="rs-go" onclick="uploadStructurePdf(rsCardId)">Extract & share structure</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-rs')">Cancel</button>
+  <p class="hint" style="margin-top:10px;color:var(--faint)">Note: this replaces the structure for all users with this card, so please upload only the genuine official document.</p>
+</div></div>
+
 <div class="modal" id="m-detail"><div class="sheet">
   <h3 id="detail-name">Card</h3>
   <div id="detail-body"></div>
@@ -444,7 +477,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const CATS=["online","apparel","departmental","dining","travel","groceries","fuel","utilities","general"];
+const CATS=["online","upi","apparel","departmental","dining","travel","groceries","fuel","utilities","general"];
 const CATALOG=[
  ["epay_amex","EazyDiner / EPay Amex",1.0,0,{dining:5}],
  ["indusind","IndusInd (Legend/Pinnacle)",1.0,0,{travel:2,dining:2}],
@@ -493,6 +526,7 @@ const BAKED_GEMINI="AQ.Ab8RN6KzC5iDO2M2A7sJIQI2JtmpOf4ewBrJO1mMeFlmAwN23w";
    ═══════════════════════════════════════════════════════════════ */
 const USE_BACKEND=true;
 const BACKEND_URL="/.netlify/functions/fetch-card";
+const UPLOAD_URL="/.netlify/functions/upload-structure";
 // Fetch one card's accurate structure from the live backend. Returns card obj or null.
 async function backendFetchCard(cardName){
   const r=await fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:cardName})});
@@ -552,8 +586,7 @@ function persist(){DB.save("wallet",wallet);DB.save("txns",txns);DB.save("rates"
    Leave blank ("") to keep the manual setup flow (for testing).
    ═══════════════════════════════════════════════════════════════ */
 const BAKED_SUPABASE={
-  url:"https://kucgluzgytvakwczpfhn.supabase.co",
-key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc" 
+  url:"https://kucgluzgytvakwczpfhn.supabase.co",  key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc"
 };
 let sb=null, cloudUser=null, pushTimer=null, cloudReady=false;
 function cloudCfg(){
@@ -732,7 +765,7 @@ async function sendMagic(){
 async function cloudSignOut(){if(!confirm("Log out on this device? Local data stays; cloud sync pauses until you sign in again."))return;try{await sb.auth.signOut()}catch(e){}cloudUser=null;closeModal("m-cloud");renderCloud();updateCloudBtn();toast("Logged out");showWelcome();}
 
 function metaOf(id){return CAT_OF[id]}
-function ruleOf(id){const b=metaOf(id),o=rates[id]||{};return{rate:o.rate??b[2],cap:o.cap??b[3],boost:o.boost??b[4],ptval:o.ptval}}
+function ruleOf(id){const b=metaOf(id),o=rates[id]||{};return{rate:o.rate??b[2],cap:o.cap??b[3],boost:o.boost??b[4],ptval:o.ptval,block:o.block}}
 function cycleStart(bd){const n=new Date(),d=n.getDate();let y=n.getFullYear(),m=n.getMonth();if(d<bd){m--;if(m<0){m=11;y--}}const day=Math.min(bd,new Date(y,m+1,0).getDate());return new Date(y,m,day).getTime()}
 // Previous complete billing cycle: [start, end) ending at this cycle's start.
 function prevCycleBounds(bd){
@@ -798,7 +831,7 @@ function walletBrief(){return Object.keys(wallet).map(id=>{
   let tierStr="";
   const det=details[id];
   if(det && det.tiers && det.tiers.length){
-    tierStr=" | tiers "+JSON.stringify(det.tiers.map(t=>({rate:t.rate,cat:t.cat,scope:t.scope,merchants:t.merchants||[]})));
+    tierStr=" | tiers "+JSON.stringify(det.tiers.map(t=>({rate:t.rate,cat:t.cat,scope:t.scope,merchants:t.merchants||[],minTxn:t.minTxn||0,block:t.block||0,method:t.method||"any"})));
   }
   let capStr;
   if(!r.cap){ capStr="cap none"; }
@@ -807,28 +840,108 @@ function walletBrief(){return Object.keys(wallet).map(id=>{
   return `${id} | ${metaOf(id)[1]} | base ${r.rate}% | boosts ${JSON.stringify(r.boost)}${tierStr} | ${capStr}`;
 }).join("\n")}
 const SYS_SEARCH=`You are CardWise, an Indian credit-card rewards optimizer. The user types a purchase in plain English. Return ONLY JSON:
-{"cat":"online|apparel|departmental|dining|travel|groceries|fuel|utilities|general","amount":<number rupees or 0>,"site":"<merchant or 'offline'>","online":<true if the purchase is online/app-based, false if in a physical store>,
+{"cat":"online|upi|apparel|departmental|dining|travel|groceries|fuel|utilities|general","amount":<number rupees or 0>,"site":"<merchant or 'offline'>","online":<true if the purchase is online/app-based, false if in a physical store>,"method":"<card if paying by physical/online card, upi if paying by UPI/scan-and-pay, unknown if not stated>",
 "mine":[{"id":"<id from wallet list>","reward":<rupee points value>,"note":"<short why, mention the rate used and any cap effect>"} up to 5, best first, EXCLUDE cards marked CAP_REACHED, rank by rupee reward],
-"market":[{"name":"<card name>","reward":<rupee value>,"note":"<short>"} up to 5 best Indian-market cards for THIS purchase]}
+"market":[{"name":"<card name>","reward":<rupee value>,"note":"<short>"} up to 5 best Indian-market cards for THIS purchase],
+"discounts":{"<wallet_id>":<rupee discount value if the user mentioned a card-specific offer/discount, converting % to rupees using the amount>}}
 Rate selection: for each wallet card, if it has 'tiers', pick the MOST SPECIFIC matching tier — a tier naming this exact merchant beats a general online/offline tier, which beats the category 'boosts', which beats base. Match tier scope (online vs offline) to whether this purchase is online. Otherwise use 'boosts'; else base.
-Category hints: "apparel" = clothing/fashion/footwear (Myntra, Ajio, Zara, H&M, Lifestyle, apparel stores); "departmental" = department/retail chains & hypermarkets (Shoppers Stop, Pantaloons, Big Bazaar, Reliance Trends/Smart, D-Mart). Classify the purchase into the single best category.
+Category hints: "apparel" = clothing/fashion/footwear (Myntra, Ajio, Zara, H&M, Lifestyle, apparel stores); "departmental" = department/retail chains & hypermarkets (Shoppers Stop, Pantaloons, Big Bazaar, Reliance Trends/Smart, D-Mart); "upi" = any UPI/scan-and-pay/QR payment (GPay, PhonePe, Paytm UPI, "paying by UPI", "scan and pay", paying a shopkeeper/person by UPI) — common on RuPay credit cards. Classify the purchase into the single best category, and set "online" true for UPI only if it's an online UPI checkout, false for in-person scan-and-pay.
+MINIMUM TRANSACTION: some wallet tiers include a "minTxn" (a per-transaction rupee minimum for that rate to apply). If the purchase amount is BELOW a tier's minTxn, that tier's boosted rate does NOT apply — use base rate instead for that card and mention it in the note (e.g. "UPI reward needs ₹500+ per txn; this earns base only"). Only apply a tier when the purchase amount meets its minTxn.
+BLOCK-BASED EARNING: some tiers include a "block" (rupee block size, e.g. 125). Points are earned only per WHOLE block — reward = floor(amount / block) × block × rate%. Leftover spend below a full block earns nothing. E.g. ₹300 at 2%/₹125-block earns on ₹250, not ₹300. Apply this when a block is present.
+PAYMENT METHOD: tiers may include a "method" (card, upi, or any). Only apply a tier if it matches how the user is paying: if method="card", skip upi-only tiers; if method="upi", skip card-only tiers; "any" tiers always apply. If the user's method is unknown, assume the best-case applicable tier but note the method it needs.
 CAP-AWARE REWARD (important, this affects ranking): a card only earns its boosted rate up to 'reward_left_this_cycle'. If the boosted reward for this purchase would EXCEED that remaining headroom, compute reward = remaining_headroom + (leftover spend × base rate)/100 — i.e. only part of the purchase gets the boost and the rest earns base. This lowers that card's reward, so a different card with full headroom may rank higher. When a card is limited by its cap, say so briefly in its note (e.g. "cap nearly full — only ₹X at boosted rate"). Prefer cards that give the full boosted reward without hitting their cap. Compute realistically. No text outside JSON.`;
 
+let thread=[]; // {role:'user'|'app', text}
+function pushBubble(role, text){
+  thread.push({role,text});
+  const el=document.getElementById("thread");
+  const cls=role==="user"?"tmsg u":"tmsg a";
+  el.insertAdjacentHTML("beforeend",`<div class="${cls}">${escapeHtml(text)}</div>`);
+  el.scrollTop=el.scrollHeight;
+  document.getElementById("clearbtn").style.display= thread.length?"":"none";
+}
+function clearThread(){
+  thread=[]; ctx=null;
+  document.getElementById("thread").innerHTML="";
+  document.getElementById("results").innerHTML="";
+  document.getElementById("parsed").innerHTML="";
+  document.getElementById("ask").value="";
+  document.getElementById("clearbtn").style.display="none";
+  document.getElementById("ask").focus();
+}
 async function ask(){
   const q=document.getElementById("ask").value.trim(); if(!q)return;
-  if(!apiKey){openModal("m-key");return}
-  if(!Object.keys(wallet).length){toast("Add cards in Library first",1);return}
-  ctx={query:q,discounts:{}};
-  document.getElementById("results").innerHTML=`<div class="thinking">Reading your purchase & ranking cards…</div>`;
-  document.getElementById("parsed").innerHTML="";
-  document.getElementById("chat").style.display="none";document.getElementById("chat").innerHTML="";
-  document.getElementById("followrow").style.display="none";
+  if(!apiKey && !USE_BACKEND){openModal("m-key");return}
+  if(!Object.keys(wallet).length){toast("Add cards in the Cards tab first",1);return}
+  document.getElementById("ask").value="";
+  pushBubble("user", q);
+  const firstMessage = !ctx;
+  if(firstMessage){ ctx={query:q, discounts:{}}; }
+  else { ctx.query = ctx.query + " | " + q; } // accumulate context
+  document.getElementById("results").innerHTML=`<div class="thinking">Thinking…</div>`;
   try{
-    const out=await callAI(SYS_SEARCH,`My wallet cards:\n${walletBrief()}\n\nPurchase: "${q}"`);
-    ctx=Object.assign(ctx,extractJSON(out));
+    // Build a contextual prompt: prior understanding + the new message
+    const priorCtx = firstMessage ? "" :
+      `\nCurrent understanding so far: category=${ctx.cat}, amount=₹${ctx.amount||0}, site=${ctx.site||"?"}, method=${ctx.method||"unknown"}, discounts=${JSON.stringify(ctx.discounts||{})}. The user is refining THIS SAME purchase — update only what their new message changes, keep the rest.`;
+    const out=await callAI(SYS_SEARCH,`My wallet cards:\n${walletBrief()}\n\n${firstMessage?`Purchase: "${q}"`:`Conversation about one purchase:\n${thread.filter(t=>t.role==="user").map(t=>`- ${t.text}`).join("\n")}${priorCtx}\n\nLatest message: "${q}"`}`);
+    const parsed=extractJSON(out);
+    // merge: keep discounts we've accumulated, let new parse override changed fields
+    const keptDisc=ctx.discounts||{};
+    ctx=Object.assign(ctx, parsed);
+    ctx.discounts=Object.assign(keptDisc, parsed.discounts||{});
+    if((ctx.method==="unknown"||!ctx.method) && methodMatters(ctx.cat)){
+      pushBubble("app","Quick question 👇");
+      promptPaymentMethod();
+      return;
+    }
+    pushBubble("app", appReply(ctx));
     renderResults();
-    document.getElementById("followrow").style.display="block";
   }catch(e){handleErr(e)}
+}
+// Short natural-language summary of what the app understood, shown as its chat reply.
+function appReply(c){
+  const bits=[];
+  if(c.amount) bits.push(`₹${Number(c.amount).toLocaleString("en-IN")}`);
+  if(c.cat) bits.push(catLabelShort(c.cat));
+  if(c.site && c.site!=="offline") bits.push(`at ${c.site}`);
+  if(c.method && c.method!=="unknown") bits.push(`by ${c.method}`);
+  const top=(c.mine&&c.mine[0])?(metaOf(c.mine[0].id)||[])[1]:null;
+  return `Got it — ${bits.join(", ")||"this purchase"}. ${top?`Best pick below.`:`Here's what I found.`}`;
+}
+// Does any owned card have a card-only or upi-only tier relevant to this category?
+function methodMatters(cat){
+  return Object.keys(wallet).some(id=>{
+    const det=details[id]; if(!det||!det.tiers) return false;
+    return det.tiers.some(t=>(t.method==="card"||t.method==="upi") && (t.cat===cat || t.cat==="general"));
+  });
+}
+function promptPaymentMethod(){
+  document.getElementById("results").innerHTML=`
+    <div class="methodask">
+      <div class="mahead">How are you paying?</div>
+      <div class="masub">One of your cards rewards card and UPI payments differently, so this changes the best pick.</div>
+      <div class="marow">
+        <button class="btn" onclick="setMethod('card')">💳 By card</button>
+        <button class="btn amethyst" onclick="setMethod('upi')">📱 By UPI</button>
+      </div>
+    </div>`;
+  document.getElementById("parsed").innerHTML="";
+}
+function setMethod(m){
+  ctx.method=m;
+  pushBubble("user", m==="upi"?"Paying by UPI":"Paying by card");
+  document.getElementById("results").innerHTML=`<div class="thinking">Ranking for ${m==="upi"?"UPI":"card"} payment…</div>`;
+  (async()=>{
+    try{
+      const out=await callAI(SYS_SEARCH,`My wallet cards:\n${walletBrief()}\n\nPurchase: "${ctx.query}" (paying by ${m})`);
+      const parsed=extractJSON(out); parsed.method=m;
+      const keptDisc=ctx.discounts||{};
+      ctx=Object.assign(ctx,parsed);
+      ctx.discounts=Object.assign(keptDisc, parsed.discounts||{});
+      pushBubble("app", appReply(ctx));
+      renderResults();
+    }catch(e){handleErr(e)}
+  })();
 }
 function whyThisCard(winner, runnerUp, cat){
   const bits=[];
@@ -855,38 +968,92 @@ function whyThisCard(winner, runnerUp, cat){
   const s=bits.join("; ");
   return s.charAt(0).toUpperCase()+s.slice(1)+".";
 }
+function catLabelShort(c){return ({online:"online",upi:"UPI",apparel:"apparel",departmental:"departmental store",dining:"dining",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"utilities"})[c]||c;}
 function renderResults(){
   const {cat,amount,site,mine,market,discounts}=ctx;
   document.getElementById("parsed").innerHTML=`<div class="parsed">Understood: <b>${cat}</b> purchase${amount?` of <b>₹${Number(amount).toLocaleString("en-IN")}</b>`:""}${site&&site!=="offline"?` at <b>${site}</b>`:""}. Ranked by total saving (points + discounts you add).</div>`;
-  const mineR=(mine||[]).map(m=>{const cs=capState(m.id),disc=(discounts||{})[m.id]||0;return{...m,name:(metaOf(m.id)||[])[1]||m.id,cs,disc,total:(m.reward||0)+disc}}).sort((a,b)=>b.total-a.total);
+  const mineR=(mine||[]).map(m=>{
+    const cs=capState(m.id),disc=(discounts||{})[m.id]||0;
+    let reward=m.reward||0, capNote="";
+    // MINIMUM-TRANSACTION enforcement (code-side, reliable): if the best matching tier for this
+    // category requires a higher per-transaction amount than this purchase, the boost doesn't apply.
+    const det=details[m.id];
+    const methodOk=t=>!t.method||t.method==="any"||!ctx.method||ctx.method==="unknown"||t.method===ctx.method;
+    // EXCLUSION seatbelt: if this category/merchant is on the card's no-rewards list, reward is base-only or zero.
+    if(det && Array.isArray(det.exclusions) && det.exclusions.length && (cat||site)){
+      const hay=(cat+" "+(site||"")).toLowerCase();
+      const hit=det.exclusions.find(ex=>{const e=String(ex).toLowerCase().trim(); return e && (hay.includes(e)||e.includes(cat));});
+      if(hit){ reward=0; capNote=`This card typically earns nothing on ${escapeHtml(hit)} — excluded from rewards`; }
+    }
+    if(det && det.tiers && det.tiers.length && amount>0 && cat){
+      const matching=det.tiers.filter(t=>t.cat===cat && (t.minTxn||0)>0 && methodOk(t));
+      if(matching.length){
+        const minReq=Math.min(...matching.map(t=>t.minTxn));
+        if(amount<minReq){
+          const r=ruleOf(m.id);
+          const baseReward=amount*(r.rate||0)/100;
+          if(baseReward<reward){
+            reward=baseReward;
+            capNote=`This card's ${catLabelShort(cat)} reward needs ₹${Math.round(minReq)}+ per transaction — a ₹${Math.round(amount)} payment earns only the base ${r.rate||0}%`;
+          }
+        }
+      }
+    }
+    // BLOCK-BASED earning (code-side): points earned per whole ₹block; leftover ignored.
+    // Find the applicable block for this purchase's category (tier block, else base block).
+    if(amount>0){
+      const rr=ruleOf(m.id);
+      let blockSize=0, blockRate=0;
+      if(det && det.tiers){
+        const tierMatch=det.tiers.find(t=>t.cat===cat && (t.block||0)>0 && amount>=(t.minTxn||0) && methodOk(t));
+        if(tierMatch){ blockSize=tierMatch.block; blockRate=tierMatch.rate; }
+      }
+      if(!blockSize && (rr.block||0)>0){ blockSize=rr.block; blockRate=(cat&&rr.boost[cat])?rr.boost[cat]:rr.rate; }
+      if(blockSize>0 && blockRate>0){
+        const blocks=Math.floor(amount/blockSize);
+        const earningBase=blocks*blockSize;           // only whole blocks earn
+        const blockReward=earningBase*blockRate/100;
+        if(blockReward<reward || reward===0){
+          const lost=amount-earningBase;
+          reward=blockReward;
+          if(lost>0) capNote=`Earns in blocks of ₹${Math.round(blockSize)} — ₹${Math.round(lost)} of this ₹${Math.round(amount)} spend doesn't earn`;
+        }
+      }
+    }
+    // PER-CATEGORY cap (catCap): a tier may cap rewards for its own category, tighter than the overall cap.
+    if(det && det.tiers && cat){
+      const catTier=det.tiers.find(t=>t.cat===cat && (t.catCap||0)>0 && methodOk(t));
+      if(catTier && reward>catTier.catCap){
+        reward=catTier.catCap;
+        capNote=`${catLabelShort(cat)} rewards on this card are capped at ₹${Math.round(catTier.catCap)}/mo — reward limited accordingly`;
+      }
+    }
+    // HARD cap enforcement in code (don't trust the AI's cap math).
+    // Treat the cap as a total ceiling on rewards from this card this cycle — the safe, conservative reading.
+    if(cs.hasCap){
+      const headroom=Math.max(0, cs.cap-cs.earned);
+      if(reward>headroom){
+        reward=headroom;
+        capNote = headroom<=0
+          ? `Monthly reward cap of ₹${Math.round(cs.cap)} already reached this cycle`
+          : `This purchase would hit the card's ₹${Math.round(cs.cap)}/mo reward cap — reward limited to the ₹${Math.round(headroom)} you have left`;
+      }
+    }
+    return {...m, name:(metaOf(m.id)||[])[1]||m.id, cs, disc, reward, capNote, total:reward+disc};
+  }).sort((a,b)=>b.total-a.total);
   const mktR=(market||[]).map(m=>({...m,total:m.reward||0}));
   const card=(m,i,isMkt)=>{
     const cs=m.cs,capMark=cs&&cs.hasCap?`<span class="capbadge">${cs.capped?'CAP HIT':'cap ₹'+Math.round(cs.cap)}</span>`:"";
     const brk=(!isMkt&&m.disc)?`<div class="brk">points ₹${Math.round(m.reward)} + discount ₹${Math.round(m.disc)}</div>`:`<div class="brk">${m.note||""}</div>`;
+    const capn=(!isMkt&&m.capNote)?`<div class="brk" style="color:var(--amber)">⚠ ${m.capNote}</div>`:"";
     const why=(!isMkt&&i===0)?`<div class="why">${whyThisCard(m, mineR[1], cat)}</div>`:"";
     const use=!isMkt?`<button class="usebtn" onclick="openLog('${m.id}')">I used this card</button>`:`<button class="applybtn" onclick="applyForCard('${encodeURIComponent(m.name)}')">Apply for this card →</button>`;
-    return `<div class="rank ${isMkt?'mkt':''} ${i===0?'top':''} ${cs&&cs.capped?'capped':''}"><div class="hd"><span class="pos">${i+1}</span><span class="nm">${m.name}${capMark}</span><span class="save">₹${Math.round(m.total)}</span></div>${brk}${why}${use}</div>`;
+    return `<div class="rank ${isMkt?'mkt':''} ${i===0?'top':''} ${cs&&cs.capped?'capped':''}"><div class="hd"><span class="pos">${i+1}</span><span class="nm">${m.name}${capMark}</span><span class="save">₹${Math.round(m.total)}</span></div>${brk}${capn}${why}${use}</div>`;
   };
   document.getElementById("results").innerHTML=`<div class="cols">
     <div class="col mine"><h4>◆ Your cards</h4>${mineR.length?mineR.map((m,i)=>card(m,i,false)).join(""):'<div class="empty" style="padding:16px">No eligible card</div>'}</div>
     <div class="col mkt"><h4>◆ Market best</h4>${mktR.length?mktR.map((m,i)=>card(m,i,true)).join(""):'<div class="empty" style="padding:16px">—</div>'}${mktR.length?'<p class="disclose">Apply links may earn CardWise a commission, at no cost to you.</p>':''}</div>
   </div>`;
-}
-const SYS_FOLLOW=`Update card discounts for the current purchase. Given the user's message describing offers, return ONLY JSON:
-{"discounts":{"<wallet_id>":<rupee discount value>},"reply":"<one short sentence>"}
-Map offers to correct wallet ids. Convert percent offers to rupees using the purchase amount. Only include mentioned cards.`;
-async function followUp(){
-  const q=document.getElementById("follow").value.trim(); if(!q||!ctx)return;
-  const chat=document.getElementById("chat");chat.style.display="block";
-  chat.innerHTML+=`<div class="msg u">${escapeHtml(q)}</div><div class="msg a thinking" id="th">Updating savings…</div>`;
-  document.getElementById("follow").value="";
-  try{
-    const out=await callAI(SYS_FOLLOW,`Purchase amount: ₹${ctx.amount||0}\nWallet cards:\n${walletBrief()}\n\nCurrent points (₹): ${JSON.stringify(Object.fromEntries((ctx.mine||[]).map(m=>[m.id,m.reward])))}\n\nUser offer message: "${q}"`);
-    const j=extractJSON(out);
-    ctx.discounts=Object.assign(ctx.discounts||{},j.discounts||{});
-    document.getElementById("th").outerHTML=`<div class="msg a">${escapeHtml(j.reply||"Updated.")}</div>`;
-    renderResults();document.getElementById("followrow").style.display="block";
-  }catch(e){document.getElementById("th").outerHTML=`<div class="msg a">Couldn't apply that — ${escapeHtml(e.message)}</div>`}
 }
 const SYS_FETCH=`You are a knowledgeable directory of Indian credit cards. Given a query (a bank name, card name, or keyword), return ALL cards from your knowledge that reasonably match, with their typical reward structures. Return ONLY JSON:
 {"cards":[{"name":"<official card name>","base":<base reward percent number>,"cap":<monthly reward rupee cap, 0 if none>,"boost":{"online":<%>,"apparel":<%>,"departmental":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},"tiers":[{"label":"<short label>","cat":"online|apparel|departmental|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant if specific>"],"rate":<percent>,"capNote":"<short if tier-specific cap>"}],"summary":"<one plain sentence, max 25 words>"}]}
@@ -1024,7 +1191,9 @@ async function refreshOne(id){
     }
     rates[id]={rate:j.base??ruleOf(id).rate,cap:j.cap??ruleOf(id).cap,boost:j.boost??ruleOf(id).boost};
     if(j.ptval>0) rates[id].ptval=j.ptval;
+    if(j.block>0) rates[id].block=j.block;
     if(j.tiers||j.summary){ details[id]={summary:j.summary||"",tiers:Array.isArray(j.tiers)?j.tiers:[]}; }
+    if(Array.isArray(j.exclusions)&&j.exclusions.length){ details[id]=details[id]||{summary:"",tiers:[]}; details[id].exclusions=j.exclusions; }
     if(Array.isArray(j._flags)&&j._flags.length){ details[id]=details[id]||{summary:"",tiers:[]}; details[id].flags=j._flags; }
     else if(details[id]) delete details[id].flags;
     checkedAt[id]=Date.now(); persist();
@@ -1116,7 +1285,7 @@ function openCardDetail(id){
   const r=ruleOf(id), cs=capState(id), w=wallet[id];
   document.getElementById("detail-name").textContent=metaOf(id)[1];
 
-  const catLabel={online:"online shopping",apparel:"apparel & fashion",departmental:"departmental stores",dining:"dining & food delivery",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"bills & utilities",general:"other spends"};
+  const catLabel={online:"online shopping",upi:"UPI payments",apparel:"apparel & fashion",departmental:"departmental stores",dining:"dining & food delivery",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"bills & utilities",general:"other spends"};
   const det=details[id];
   let headline, lines=[];
 
@@ -1156,6 +1325,7 @@ function openCardDetail(id){
   }
   const summaryLine = (det && det.summary) ? `<p class="dsum">${escapeHtml(det.summary)}</p>` : "";
   const flagLine = (det && det.flags && det.flags.length) ? `<p class="dflag">⚠ Some fetched values looked off and were auto-adjusted. Please double-check this card's rates and edit if needed.</p>` : "";
+  const exclLine = (det && det.exclusions && det.exclusions.length) ? `<p class="dexcl">Usually earns no rewards on: ${det.exclusions.map(escapeHtml).join(", ")}.</p>` : "";
 
   // cap in plain words
   let capBlock;
@@ -1180,17 +1350,19 @@ function openCardDetail(id){
     <div class="frewards">${lines.join("")}</div>
     ${summaryLine}
     ${flagLine}
+    ${exclLine}
     ${capBlock}
     <p class="dfoot">${r.ptval?`1 reward point ≈ ₹${r.ptval}. `:""}${billTxt} Reward info ${freshTxt}.</p>
     <div class="addrow" style="margin-top:16px">
       <button class="btn ghost sm" onclick="openEditRules('${id}')">✎ Edit reward details</button>
       <button class="btn ghost sm" onclick="refreshThisCard('${id}')">↻ AI re-draft</button>
+      <button class="btn ghost sm" onclick="openStructureUpload('${id}')">⭱ Upload reward PDF</button>
       <button class="btn ghost sm" onclick="removeCard('${id}')" style="color:var(--rose)">Delete card</button>
     </div>`;
   openModal("m-detail");
 }
 let editingCardId=null;
-const CAT_LABELS={online:"Online shopping",apparel:"Apparel & fashion",departmental:"Departmental stores",dining:"Dining & food delivery",travel:"Travel",groceries:"Groceries",fuel:"Fuel",utilities:"Bills & utilities"};
+const CAT_LABELS={online:"Online shopping",upi:"UPI payments",apparel:"Apparel & fashion",departmental:"Departmental stores",dining:"Dining & food delivery",travel:"Travel",groceries:"Groceries",fuel:"Fuel",utilities:"Bills & utilities"};
 function openEditRules(id){
   editingCardId=id;
   const r=ruleOf(id), det=details[id]||{summary:"",tiers:[]};
@@ -1208,6 +1380,7 @@ function openEditRules(id){
       <div class="erow"><label class="elbl">Base rate (everything else)</label><input class="field mono einp" id="e-base" inputmode="decimal" value="${r.rate??''}" placeholder="1"><span class="epct">%</span></div>
       <div class="erow"><label class="elbl">Monthly reward cap (₹, 0 = none)</label><input class="field mono einp" id="e-cap" inputmode="numeric" value="${r.cap??0}"><span class="epct">₹</span></div>
       <div class="erow"><label class="elbl">Value of 1 reward point (₹)</label><input class="field mono einp" id="e-ptval" inputmode="decimal" value="${r.ptval??''}" placeholder="1"><span class="epct">₹</span></div>
+      <div class="erow"><label class="elbl">Base earns per block of ₹ (blank = full amount)</label><input class="field mono einp" id="e-block" inputmode="numeric" value="${r.block??''}" placeholder="0"><span class="epct">₹</span></div>
       <p class="hint" style="margin:2px 0 0">Only matters for point-based cards. If your card earns cashback or you enter rates as %, leave point value blank.</p>
     </div>
     <div class="esec">
@@ -1239,6 +1412,7 @@ function tierEditRow(t,i){
   const cats=CATS.filter(c=>c!=="general");
   const catOpts=cats.map(c=>`<option value="${c}"${t.cat===c?' selected':''}>${CAT_LABELS[c]||c}</option>`).join("");
   const scopeOpts=["any","online","offline"].map(s=>`<option value="${s}"${(t.scope||'any')===s?' selected':''}>${s==="any"?"online or in-store":s==="online"?"online only":"in-store only"}</option>`).join("");
+  const methodOpts=["any","card","upi"].map(mm=>`<option value="${mm}"${(t.method||'any')===mm?' selected':''}>${mm==="any"?"card or UPI":mm==="card"?"card only":"UPI only"}</option>`).join("");
   return `<div class="tier" data-ti="${i}">
     <div class="trow"><input class="field einp tmerch" inputmode="text" value="${escapeHtml((t.merchants||[]).join(", "))}" placeholder="Merchants e.g. Amazon, Flipkart (or blank)"></div>
     <div class="trow2">
@@ -1247,6 +1421,17 @@ function tierEditRow(t,i){
       <input class="field mono trate" inputmode="decimal" value="${t.rate??''}" placeholder="rate" style="width:70px"><span class="epct">%</span>
       <button class="tdel" onclick="this.closest('.tier').remove()">✕</button>
     </div>
+    <div class="trow2" style="margin-top:7px">
+      <span class="tmini">Paid via</span>
+      <select class="field tmethod" style="flex:1">${methodOpts}</select>
+    </div>
+    <div class="trow3">
+      <span class="tmini">Only on transactions ≥ ₹</span>
+      <input class="field mono tmin" inputmode="numeric" value="${t.minTxn??''}" placeholder="0" style="width:64px">
+      <span class="tmini">· Earn per block of ₹</span>
+      <input class="field mono tblock" inputmode="numeric" value="${t.block??''}" placeholder="0" style="width:64px">
+    </div>
+    <p class="tmini" style="margin:5px 0 0">Block = points given per whole ₹X spent (e.g. ₹125). Leftover below a block earns nothing. Blank = earns on full amount.</p>
   </div>`;
 }
 function runPointsCalc(){
@@ -1277,18 +1462,26 @@ function saveEditRules(){
   });
   rates[id]={rate:base,cap,boost};
   if(ptvalRaw>0) rates[id].ptval=ptvalRaw;
+  const baseBlock=parseFloat(document.getElementById("e-block").value);
+  if(baseBlock>0) rates[id].block=baseBlock;
   // tiers
   const tiers=[];
   document.querySelectorAll('#tier-list .tier').forEach(el=>{
     const merch=el.querySelector('.tmerch').value.trim();
     const rate=parseFloat(el.querySelector('.trate').value);
     if(!(rate>0)) return;
+    const minEl=el.querySelector('.tmin');
+    const minTxn=minEl?parseFloat(minEl.value):0;
+    const blockEl=el.querySelector('.tblock');
+    const block=blockEl?parseFloat(blockEl.value):0;
+    const methodEl=el.querySelector('.tmethod');
+    const method=methodEl?methodEl.value:"any";
     tiers.push({
       label: merch || (el.querySelector('.tcat').value),
       cat: el.querySelector('.tcat').value,
       scope: el.querySelector('.tscope').value,
       merchants: merch?merch.split(",").map(s=>s.trim()).filter(Boolean):[],
-      rate, capNote:""
+      rate, capNote:"", minTxn: (minTxn>0?minTxn:0), block: (block>0?block:0), method
     });
   });
   const summary=document.getElementById("e-summary").value.trim();
@@ -1311,7 +1504,7 @@ function startAdd(id){closeModal("m-browse");closeModal("m-fetch");startBilling(
 function openFetch(){document.getElementById("fetch-name").value="";document.getElementById("fetch-out").innerHTML="";openModal("m-fetch")}
 let pendingLog=null;
 function openLog(id){pendingLog=id;document.getElementById("log-title").textContent="Used "+metaOf(id)[1];document.getElementById("log-amt").value=ctx&&ctx.amount?ctx.amount:"";openModal("m-log")}
-function confirmLog(){const a=parseFloat(document.getElementById("log-amt").value);if(!(a>0)){alert("Enter amount");return}const r=ruleOf(pendingLog);const cat=(ctx&&ctx.cat)?ctx.cat:null;const effRate=(cat&&r.boost[cat])?r.boost[cat]:r.rate;txns.unshift({id:pendingLog,name:metaOf(pendingLog)[1],amt:a,ts:Date.now(),effRate,txCat:cat});persist();closeModal("m-log");toast("Saved");renderTx();if(ctx&&ctx.mine)renderResults()}
+function confirmLog(){const a=parseFloat(document.getElementById("log-amt").value);if(!(a>0)){alert("Enter amount");return}const r=ruleOf(pendingLog);const cat=(ctx&&ctx.cat)?ctx.cat:null;const effRate=(cat&&r.boost[cat])?r.boost[cat]:r.rate;txns.unshift({id:pendingLog,name:metaOf(pendingLog)[1],amt:a,ts:Date.now(),effRate,txCat:cat});persist();closeModal("m-log");toast("Saved — starting fresh");renderTx();clearThread()}
 function pruneTx(){const cut=Date.now()-365*864e5,b=txns.length;txns=txns.filter(t=>t.ts>=cut);if(txns.length!==b)persist()}
 let sumMode=DB.load("sumMode","cycle");
 function setSumMode(m){sumMode=m;DB.save("sumMode",m);renderSummary()}
@@ -1434,6 +1627,58 @@ function redactPII(text){
     // pin/postal 6-digit standalone often appears with address — leave amounts (they have decimals/commas) alone
     ;
 }
+// Upload a reward-structure PDF for a card. Extracts text on-device, sends to the
+// versioned shared endpoint. Newer effective-date wins; older is rejected.
+async function uploadStructurePdf(id){
+  const file=document.getElementById("rs-file").files[0];
+  const out=document.getElementById("rs-out"), btn=document.getElementById("rs-go");
+  if(!file){toast("Choose a PDF",1);return}
+  if(file.size>15*1024*1024){out.innerHTML=`<div class="parsed" style="color:var(--rose)">That PDF is large — try the card's reward T&C sheet, not the full policy book.</div>`;return}
+  btn.disabled=true; out.innerHTML=`<div class="thinking">Reading the document on your device…</div>`;
+  try{
+    let raw;
+    try{ raw=await extractPdfText(file); }
+    catch(e){ throw new Error("Couldn't read this PDF — it may be a scanned image or password-protected."); }
+    if(!raw || raw.replace(/\s/g,"").length<40) throw new Error("This PDF has no readable text (likely a scanned image).");
+    out.innerHTML=`<div class="thinking">Extracting the reward structure & checking the version…</div>`;
+    const cardName=metaOf(id)[1];
+    const uid=(cloudUser&&cloudUser.id)?cloudUser.id:null;
+    const r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:cardName,text:raw,userId:uid})});
+    const data=await r.json();
+    if(!r.ok){ throw new Error(data.error||"Upload failed"); }
+    if(data.accepted===false && data.reason==="older"){
+      out.innerHTML=`<div class="parsed" style="border-color:var(--amber);color:var(--amber)">⚠ ${escapeHtml(data.message)}</div>`;
+      btn.disabled=false; return;
+    }
+    // accepted — apply to this card locally too
+    const j=data.card;
+    rates[id]={rate:j.base??ruleOf(id).rate,cap:j.cap??ruleOf(id).cap,boost:j.boost??ruleOf(id).boost};
+    if(j.ptval>0) rates[id].ptval=j.ptval;
+    if(j.block>0) rates[id].block=j.block;
+    details[id]={summary:j.summary||"",tiers:Array.isArray(j.tiers)?j.tiers:[]};
+    if(Array.isArray(j.exclusions)&&j.exclusions.length) details[id].exclusions=j.exclusions;
+    if(Array.isArray(j._flags)&&j._flags.length) details[id].flags=j._flags;
+    checkedAt[id]=Date.now(); persist();
+    const dateMsg = data.effectiveDate ? `Effective ${data.effectiveDate}.` : "";
+    const warnMsg = data.noDateWarning ? " (No effective date was found in the document, so version checks for this card may be unreliable — worth verifying.)" : "";
+    out.innerHTML=`<div class="parsed" style="border-color:var(--emerald);color:var(--emerald-ink)">✓ Reward structure updated for everyone with this card. ${escapeHtml(dateMsg)}${escapeHtml(warnMsg)}</div>`;
+    btn.disabled=false;
+    renderWallet();
+    setTimeout(()=>{ closeModal("m-rs"); openCardDetail(id); }, 1800);
+  }catch(e){
+    out.innerHTML=`<div class="parsed" style="color:var(--rose)">${escapeHtml(e.message||"Something went wrong")}</div>`;
+    btn.disabled=false;
+  }
+}
+function openStructureUpload(id){
+  rsCardId=id;
+  document.getElementById("rs-title").textContent="Upload reward structure — "+metaOf(id)[1];
+  document.getElementById("rs-file").value="";
+  document.getElementById("rs-out").innerHTML="";
+  document.getElementById("rs-go").disabled=false;
+  openModal("m-rs");
+}
+let rsCardId=null;
 let lastImportIds=[];
 async function importStatement(){
   const cardId=document.getElementById("st-card").value;
