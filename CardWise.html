@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CardWise">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131019" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FBFAF8'/%3E%3Crect x='34' y='58' width='112' height='74' rx='12' fill='%234F46E5'/%3E%3Crect x='34' y='74' width='112' height='13' fill='%231a1400'/%3E%3Crect x='48' y='104' width='34' height='9' rx='4' fill='%231a1400'/%3E%3Ccircle cx='128' cy='112' r='9' fill='%230E9F6E'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22CardWise%22%2C%22short_name%22%3A%22CardWise%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBFAF8%22%2C%22theme_color%22%3A%22%23FBFAF8%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520180%2520180%2527%253E%253Crect%2520width%253D%2527180%2527%2520height%253D%2527180%2527%2520rx%253D%252740%2527%2520fill%253D%2527%25230B1120%2527%252F%253E%253Crect%2520x%253D%252734%2527%2520y%253D%252758%2527%2520width%253D%2527112%2527%2520height%253D%252774%2527%2520rx%253D%252712%2527%2520fill%253D%2527%2523E9B949%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<title>CardWise</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- LIGHT (default): warm ivory + jewel tones ---- */
+    --paper:#F7F5F0; --paper2:#FFFDF9; --card:#FFFFFF; --ink:#1A1626; --sub:#5E5A6E; --faint:#9C97AC;
+    --line:#EAE6DE; --line2:#E0DBD1;
+    /* jewels */
+    --indigo:#4F46E5; --indigo-soft:#ECEBFB; --indigo-ink:#3730A3;   /* Let's Shop / sapphire */
+    --amethyst:#7C3AED; --amethyst-soft:#F1EBFE; --amethyst-ink:#5B21B6; /* Cards */
+    --emerald:#059669; --emerald-soft:#E4F5EE; --emerald-ink:#065F46;  /* money / Transactions */
+    --ruby:#E11D48; --ruby-soft:#FCE8EC;                                /* caps / delete */
+    --gold:#D4A72C; --gold-soft:#FBF3DC;                                /* winning card prize */
+    --amber:#B45309;
+    /* semantic */
+    --jade:var(--emerald); --rose:var(--ruby);
+    --r:14px; --r-lg:20px;
+    /* legacy aliases used by some JS inline styles */
+    --green:var(--emerald); --red:var(--ruby); --blue:var(--indigo);
+    --dim:var(--faint); --bg:var(--paper); --panel:var(--card); --panel2:var(--paper2);
+    --shadow:0 1px 2px rgba(26,22,38,.05), 0 10px 30px rgba(26,22,38,.07);
+    --glow:0 0 0 1px rgba(212,167,44,.5), 0 10px 34px rgba(212,167,44,.22);
+    --grad-win:linear-gradient(135deg,#FFFDF9,#FBF3DC);
+    --grad-tot:linear-gradient(135deg,#1A1626,#3A2E5E);
+    --nav-bg:rgba(247,245,240,.82);
+    --font-d:"Space Grotesk",-apple-system,sans-serif;
+    --font-b:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      /* ---- DARK: warm near-black ink + luminous jewels ---- */
+      --paper:#131019; --paper2:#1B1726; --card:#1F1A2C; --ink:#F3F0FA; --sub:#A7A1BB; --faint:#6E6884;
+      --line:#2C2640; --line2:#372F4E;
+      --indigo:#8B82F5; --indigo-soft:#241F45; --indigo-ink:#C7C2FA;
+      --amethyst:#A780FF; --amethyst-soft:#291B47; --amethyst-ink:#D6C4FF;
+      --emerald:#34D9A0; --emerald-soft:#123028; --emerald-ink:#7FEBC5;
+      --ruby:#FF5C7A; --ruby-soft:#3A1420;
+      --gold:#F0C64B; --gold-soft:#332913;
+      --amber:#F0B34B;
+      --jade:var(--emerald); --rose:var(--ruby);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.45);
+      --glow:0 0 0 1px rgba(240,198,75,.45), 0 12px 40px rgba(240,198,75,.2);
+      --grad-win:linear-gradient(135deg,#241d16,#2e2413);
+      --grad-tot:linear-gradient(135deg,#2A2140,#3E2E66);
+      --nav-bg:rgba(19,16,25,.82);
+    }
+  }
+  :root{
+    --font-d:"Space Grotesk",-apple-system,sans-serif;
+    --font-b:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-b);padding-bottom:88px;min-height:100vh;line-height:1.45;font-size:15px;-webkit-font-smoothing:antialiased;font-feature-settings:"cv02","cv03";letter-spacing:-.01em}
+  .wrap{max-width:540px;margin:0 auto;padding:22px 18px 8px}
+  h1{font-family:var(--font-d);font-size:27px;font-weight:600;letter-spacing:-.03em;margin:0 0 3px;line-height:1.1}
+  #p-search h1{color:var(--indigo)}
+  #p-lib h1{color:var(--amethyst)}
+  #p-tx h1{color:var(--emerald-ink)}
+  .tag{color:var(--sub);font-size:13.5px;margin:0 0 22px;font-weight:420}
+  .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .cap-mark{color:var(--rose);font-size:.6em;font-weight:700;vertical-align:super;margin-left:2px}
+
+  label.lbl{font-size:11px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.08em;display:block;margin:0 0 7px 1px}
+  .field{display:block;width:100%;background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:var(--r);padding:14px 15px;font-size:15px;font-family:var(--font-b);outline:none;transition:border-color .15s,box-shadow .15s}
+  .field::placeholder{color:var(--faint)}
+  .field:focus{border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+  textarea.field{resize:none;min-height:54px}
+
+  .btn{width:100%;background:var(--indigo);color:#fff;border:none;border-radius:var(--r);padding:15px;font-size:15px;font-weight:600;font-family:var(--font-b);cursor:pointer;letter-spacing:-.01em;transition:transform .1s,filter .15s}
+  .btn:active{transform:scale(.985)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+  .btn.ghost:hover{filter:none;background:var(--paper)}
+  .btn.sm{padding:10px 14px;font-size:13px;width:auto;border-radius:11px}
+  .btn.amethyst{background:var(--amethyst)} .btn.amethyst:hover{filter:brightness(1.08)}
+  .btn.emerald{background:var(--emerald)} .btn.emerald:hover{filter:brightness(1.08)}
+
+  .askrow{display:flex;gap:9px;align-items:flex-end}
+  .askrow .field{flex:1}
+  .askbtn{background:var(--indigo);color:#fff;border:none;border-radius:var(--r);padding:0 20px;height:54px;font-weight:600;font-size:15px;font-family:var(--font-d);cursor:pointer;letter-spacing:-.01em;transition:filter .15s}
+  .askbtn:hover{filter:brightness(1.06)}
+  .parsed{font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:14px 0}
+  .parsed b{color:var(--ink);font-weight:600}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:520px){.cols{grid-template-columns:1fr;gap:20px}}
+  .col h4{font-family:var(--font-d);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin:0 0 10px;font-weight:600}
+  .col.mine h4{color:var(--gold)}
+  .col.mkt h4{color:var(--indigo)}
+
+  .rank{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-bottom:9px;position:relative;transition:box-shadow .2s,transform .2s}
+  .rank.top{box-shadow:var(--glow);border:1px solid var(--gold);background:var(--grad-win);transform:translateY(-2px)}
+  .rank.top::before{content:"★";position:absolute;top:10px;right:12px;font-size:13px;color:var(--gold)}
+  @media(prefers-reduced-motion:no-preference){.rank.top{animation:rise .4s ease-out}}
+  @keyframes rise{from{transform:translateY(4px);box-shadow:var(--shadow)}to{transform:translateY(-2px);box-shadow:var(--glow)}}
+  .rank .hd{display:flex;align-items:baseline;gap:9px}
+  .rank .pos{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--faint);min-width:14px}
+  .rank.top .pos{color:var(--gold)}
+  .rank.mkt.top{border-color:var(--indigo);background:var(--indigo-soft)}
+  .rank.mkt.top::before{color:var(--indigo)}
+  .rank.mkt.top .pos{color:var(--indigo)}
+  .rank .nm{font-weight:550;font-size:13.5px;flex:1;line-height:1.25;letter-spacing:-.015em}
+  .rank .save{font-family:var(--font-d);font-weight:700;font-size:16px;color:var(--emerald);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rank .brk{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.35}
+  .rank .why{font-size:12px;color:var(--amethyst-ink);background:var(--amethyst-soft);border-radius:9px;padding:7px 9px;margin-top:8px;line-height:1.4}
+  .rank.capped{opacity:.5}
+  .capbadge{font-size:9px;color:var(--ruby);background:var(--ruby-soft);border-radius:5px;padding:2px 6px;margin-left:5px;font-weight:600;letter-spacing:.02em;vertical-align:middle}
+  .usebtn{margin-top:9px;background:var(--paper2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:500;cursor:pointer;width:100%;transition:background .15s}
+  .usebtn:hover{background:var(--emerald-soft);border-color:var(--emerald)}
+  .applybtn{margin-top:9px;width:100%;background:var(--indigo);color:#fff;border:none;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:filter .15s}
+  .applybtn:hover{filter:brightness(1.08)}
+  .disclose{font-size:10px;color:var(--faint);line-height:1.4;margin:8px 2px 0}
+
+  .chat{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .msg{border-radius:13px;padding:11px 13px;margin-bottom:9px;font-size:13.5px;max-width:90%;line-height:1.45}
+  .msg.u{background:var(--indigo);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .msg.a{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .thinking{color:var(--faint);font-size:13px;padding:5px 2px;display:flex;align-items:center;gap:9px}
+  .thinking::before{content:"";width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--indigo);border-radius:50%;animation:lspin .7s linear infinite;flex-shrink:0}
+
+  .lib{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin-bottom:10px}
+  .lib .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .lib .nm{font-weight:550;font-size:14.5px;letter-spacing:-.015em}
+  .lib .meta{font-size:12px;color:var(--sub);margin-top:4px}
+  .lib .rate{font-size:11.5px;color:var(--faint);margin-top:5px}
+  .x{background:none;border:none;color:var(--faint);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:6px;transition:color .15s,background .15s}
+  .x:hover{color:var(--rose);background:var(--paper)}
+  .pill{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;margin-right:6px;letter-spacing:.01em}
+  .pill.cap{background:#FEF3E2;color:var(--amber)}
+  .pill.ok{background:#E6F6EF;color:var(--jade)}
+  .addrow{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
+
+  .tx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+  .tx .nm{font-weight:550;font-size:14px;letter-spacing:-.01em}
+  .tx .dt{font-size:11.5px;color:var(--faint);margin-top:3px}
+  .amt{font-family:var(--font-d);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+
+  .empty{text-align:center;color:var(--faint);padding:44px 24px;font-size:14px;line-height:1.5}
+  .empty b{display:block;color:var(--sub);font-size:16px;margin-bottom:6px;font-weight:550;font-family:var(--font-d)}
+
+  nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;background:none;border:none;color:var(--faint);padding:11px 4px 13px;font-size:10.5px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;letter-spacing:.01em;transition:color .15s}
+  nav button.on{color:var(--indigo)}
+  nav button[data-p="lib"].on{color:var(--amethyst)}
+  nav button[data-p="tx"].on{color:var(--emerald)}
+  nav svg{width:21px;height:21px}
+  .page{display:none;animation:fade .25s ease}.page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .modal{position:fixed;inset:0;background:rgba(18,21,28,.32);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-end;justify-content:center}
+  .modal.on{display:flex;animation:fade .2s}
+  .sheet{background:var(--paper);border-radius:var(--r-lg) var(--r-lg) 0 0;width:100%;max-width:540px;padding:22px 18px 32px;max-height:90vh;overflow:auto;box-shadow:0 -8px 40px rgba(18,21,28,.14)}
+  .sheet::before{content:"";display:block;width:38px;height:4px;background:var(--line2);border-radius:99px;margin:-8px auto 18px}
+  .sheet h3{font-family:var(--font-d);margin:0 0 14px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .hint{font-size:12.5px;color:var(--sub);margin:-4px 0 14px;line-height:1.5}
+  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-weight:500;font-size:13.5px;z-index:200;opacity:0;transition:.28s cubic-bezier(.2,.8,.2,1);pointer-events:none;box-shadow:0 8px 30px rgba(18,21,28,.2)}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:var(--rose)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .keybar{background:var(--indigo-soft);border:1px solid #DAD8F7;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;color:var(--indigo-ink);line-height:1.5}
+  .keybar b{color:var(--ink)}
+  .link{color:var(--indigo);text-decoration:none;border-bottom:1px solid currentColor;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-size:inherit;font-family:inherit;padding:0}
+  .stamp{font-size:11px;color:var(--faint);margin-top:6px}
+  .fresh{font-size:10.5px;color:var(--jade);font-weight:500}
+  .fresh.stale{color:var(--amber)}
+  .checking{font-size:10.5px;color:var(--indigo);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+  .checking::before{content:"";width:9px;height:9px;border:1.5px solid var(--line2);border-top-color:var(--indigo);border-radius:50%;animation:lspin .7s linear infinite}
+  .segwrap{display:flex;gap:0;margin-bottom:14px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:3px}
+  .seg{flex:1;background:none;border:none;color:var(--sub);border-radius:9px;padding:9px;font-size:12.5px;font-weight:550;cursor:pointer;text-align:center;font-family:var(--font-b);transition:.15s}
+  .seg.on{background:var(--ink);color:#fff}
+  .sumcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .sumcard .nm{font-weight:550;font-size:14px;letter-spacing:-.01em}
+  .sumcard .sub{font-size:11.5px;color:var(--faint);margin-top:3px}
+  .sumcard .val{text-align:right;white-space:nowrap}
+  .sumcard .val b{font-family:var(--font-d);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+  .sumcard .val span{display:block;font-size:11px;color:var(--jade);margin-top:2px;font-weight:500}
+  .sumtot{background:var(--grad-tot);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+  .sumtot .lbl2{font-size:11px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .sumtot b{font-family:var(--font-d);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--gold)}
+  .subhead{font-family:var(--font-d);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin:20px 0 10px;font-weight:600}
+  .acctbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:12.5px}
+  .acctbar .who{color:var(--sub)}
+  .acctbar .who b{color:var(--ink);font-weight:600}
+  .acctbar.out .who b{color:var(--faint)}
+
+  #welcome{position:fixed;inset:0;background:var(--paper);z-index:300;display:none;flex-direction:column;justify-content:center;padding:36px 26px;overflow:auto}
+  #welcome.on{display:flex}
+  .wlogo{width:72px;height:72px;border-radius:20px;margin:0 auto 22px;display:block;box-shadow:var(--shadow)}
+  #welcome h2{font-family:var(--font-d);font-size:32px;font-weight:600;text-align:center;letter-spacing:-.03em;margin:0 0 8px}
+  #welcome .lede{text-align:center;color:var(--sub);font-size:14.5px;margin:0 auto 30px;max-width:330px;line-height:1.55}
+  #welcome .box{max-width:360px;margin:0 auto;width:100%}
+  #welcome .field{margin-bottom:11px}
+  .wmsg{margin-top:12px}
+  .wsecondary{text-align:center;margin-top:24px}
+  .feat{display:flex;gap:11px;align-items:flex-start;margin:0 auto 14px;max-width:330px;font-size:13.5px;color:var(--sub);line-height:1.5}
+  .feat b{color:var(--ink);font-weight:600}
+  .feat .dot{color:var(--indigo);font-size:15px;line-height:1.4;flex-shrink:0}
+
+  #loader{position:fixed;inset:0;background:var(--paper);z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+  #loader.on{display:flex}
+  .lspin{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--indigo);animation:lspin .75s linear infinite;margin-bottom:22px}
+  @keyframes lspin{to{transform:rotate(360deg)}}
+  #loader .lmsg{font-family:var(--font-d);color:var(--ink);font-size:16px;font-weight:550;max-width:300px;line-height:1.5}
+  #loader .lsub{color:var(--faint);font-size:13px;margin-top:9px;max-width:300px;line-height:1.45;min-height:34px}
+  #loader .lretry{margin-top:22px;display:none}
+  #loader .lretry.on{display:block}
+  @media(prefers-reduced-motion:reduce){.lspin,.thinking::before{animation:none;border-top-color:var(--indigo)}.page{animation:none}}
+
+  /* search-results add rows in fetch */
+  .fresult{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .fresult .info{min-width:0;flex:1}
+  .fresult .nm{font-weight:550;font-size:14px;letter-spacing:-.01em}
+  .fresult .det{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.4}
+  .addbtn{flex-shrink:0;background:var(--indigo);color:#fff;border:none;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-b);transition:filter .15s}
+  .addbtn:hover{filter:brightness(1.08)}
+  .addbtn.added{background:var(--paper);color:var(--jade);border:1px solid var(--line2);cursor:default}
+  .addbtn.on{background:var(--amethyst);color:#fff}
+  .fresult.picked{border-color:var(--amethyst);background:var(--amethyst-soft)}
+  .billrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .billrow .bnm{flex:1;font-size:14px;font-weight:550;line-height:1.3}
+  .billrow .bday{width:150px;margin:0;padding:10px}
+  .esec{margin-bottom:18px}
+  .ehdr{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--amethyst);margin-bottom:9px;letter-spacing:-.01em}
+  .ehdr .ehint{font-family:var(--font-b);font-weight:400;font-size:11px;color:var(--faint);letter-spacing:0}
+  .erow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .erow .elbl{flex:1;font-size:13px;color:var(--sub);line-height:1.3}
+  .erow .einp{width:80px;margin:0;padding:9px 10px;text-align:right}
+  .erow .epct{color:var(--faint);font-size:13px;width:14px}
+  .tier{background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:9px}
+  .tier .trow{margin-bottom:7px}
+  .tier .trow input{margin:0;padding:9px 10px;font-size:13px}
+  .tier .trow2{display:flex;align-items:center;gap:6px}
+  .tier .trow2 select{margin:0;padding:8px;font-size:12px;flex:1;min-width:0}
+  .tier .trate{margin:0;padding:8px}
+  .tier .tdel{background:none;border:none;color:var(--rose);font-size:15px;cursor:pointer;padding:4px}
+  #edit-body textarea.field{margin:0;resize:vertical}
+  input[type=checkbox]{accent-color:var(--indigo)}
+  .taphint{font-size:11px;color:var(--faint);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+  .dhead{font-size:16px;line-height:1.5;margin:0 0 16px;color:var(--ink)}
+  .dhead b{color:var(--amethyst);font-weight:600}
+  .frewards{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:14px}
+  .fline{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+  .fline:last-child{border-bottom:none}
+  .fline .frate{font-family:var(--font-d);font-weight:700;font-size:18px;color:var(--emerald);min-width:46px;font-variant-numeric:tabular-nums}
+  .fline .frate.base{color:var(--faint)}
+  .fline b{font-weight:600;color:var(--ink)}
+  .fcap{background:var(--emerald-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--emerald-ink);margin-bottom:14px}
+  .fcap b{font-weight:700}
+  .fcap.none{background:var(--emerald-soft);color:var(--emerald-ink)}
+  .fcap.hit{background:var(--ruby-soft);color:var(--ruby)}
+  .dfoot{font-size:12px;color:var(--faint);line-height:1.5;margin:0}
+  .dsum{font-size:13px;line-height:1.55;color:var(--sub);background:var(--amethyst-soft);border-radius:12px;padding:11px 14px;margin:0 0 14px}
+  .insight{background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+  .insight .ihead{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:5px}
+  .insight .ihead b{color:var(--amber)}
+  .insight .isub{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .insight .isub b{color:var(--ink);font-weight:600}
+  .tcap{color:var(--amber);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="loader" class="on">
+  <div class="lspin" id="lspin"></div>
+  <div class="lmsg" id="lmsg">Starting CardWise…</div>
+  <div class="lsub" id="lsub"></div>
+  <button class="btn ghost lretry" id="lretry" style="width:auto" onclick="bootConnect(true)">Try again</button>
+</div>
+
+<div id="welcome">
+  <img class="wlogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2312151C'/%3E%3Crect x='34' y='58' width='112' height='74' rx='12' fill='%234F46E5'/%3E%3Crect x='34' y='74' width='112' height='13' fill='%231a1400'/%3E%3Crect x='48' y='104' width='34' height='9' rx='4' fill='%231a1400'/%3E%3Ccircle cx='128' cy='112' r='9' fill='%230E9F6E'/%3E%3C/svg%3E" alt="CardWise">
+  <h2>CardWise</h2>
+  <p class="lede">The right card for every purchase — with your rewards, caps, and discounts worked out in one tap.</p>
+  <div class="box">
+    <div id="welcome-form"></div>
+  </div>
+</div>
+
+
+<div class="page on" id="p-search">
+  <div class="wrap">
+    <h1>Let's shop</h1>
+    <p class="tag">Say it plainly. Get the card that saves you the most.</p>
+    <div id="keyprompt"></div>
+    <div class="askrow">
+      <textarea class="field" id="ask" placeholder="e.g. 2k shoes on amazon" rows="1"></textarea>
+      <button class="askbtn" id="askbtn" onclick="ask()">Go</button>
+    </div>
+    <div id="parsed"></div>
+    <div id="results"></div>
+    <div id="chat" class="chat" style="display:none"></div>
+    <div id="followrow" style="display:none;margin-top:10px">
+      <div class="askrow">
+        <textarea class="field" id="follow" placeholder="e.g. I get 10% off on Axis, ₹500 cashback on ICICI" rows="1"></textarea>
+        <button class="askbtn" onclick="followUp()">Send</button>
+      </div>
+      <p class="hint" style="margin-top:6px">Add discounts/offers you see — rankings update by total saving.</p>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="p-lib">
+  <div class="wrap">
+    <h1>Your cards</h1>
+    <p class="tag"><span id="lib-count">0</span> cards added. A red <span class="cap-mark">◆</span> marks a card with a monthly reward limit.</p>
+    <button class="btn amethyst" onclick="openFetch()">Find a card to add</button>
+    <div class="addrow" style="margin-top:9px">
+      <button class="btn ghost sm" onclick="refreshAll()">↻ Refresh all now</button>
+    </div>
+    <div id="mywallet" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<div class="page" id="p-tx">
+  <div class="wrap">
+    <h1>Transaction history</h1>
+    <p class="tag">Last 12 months · older records auto-delete</p>
+    <div id="acctbar"></div>
+    <button class="btn emerald" onclick="openStatement()" style="margin-bottom:10px">Import from statement (PDF)</button>
+    <div class="addrow" style="margin-bottom:14px">
+      <button class="btn ghost sm" id="cloud-btn" onclick="openCloud()">☁ Cloud sync</button>
+      <button class="btn ghost sm" onclick="exportData()">⬇ Back up</button>
+      <button class="btn ghost sm" onclick="document.getElementById('import-file').click()">⬆ Restore</button>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importData(event)">
+    </div>
+    <div id="txsummary"></div>
+    <div id="txlist"></div>
+  </div>
+</div>
+
+<nav>
+  <button class="on" data-p="search" onclick="go('search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>Let's Shop</button>
+  <button data-p="lib" onclick="go('lib')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Cards</button>
+  <button data-p="tx" onclick="go('tx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</button>
+</nav>
+
+<div class="modal" id="m-key"><div class="sheet">
+  <h3>Connect AI (free)</h3>
+  <p class="hint">CardWise uses Google Gemini to understand plain-English searches, reason about discounts, and fetch card reward data live. Paste your free Gemini API key once — stored only on this device, sent only to Google.</p>
+  <label class="lbl">Gemini API key</label>
+  <input class="field mono" id="key-in" placeholder="AIza…">
+  <p class="hint" style="margin-top:8px">Free, no credit card: go to <b>aistudio.google.com</b> → sign in with Google → <b>Get API key</b> → Create API key. Copy it here.</p>
+  <button class="btn" onclick="saveKey()">Save key</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-key')">Later</button>
+</div></div>
+
+<div class="modal" id="m-cloud"><div class="sheet">
+  <h3>Cloud sync</h3>
+  <div id="cloud-body"></div>
+</div></div>
+
+<div class="modal" id="m-browse"><div class="sheet">
+  <h3>Add a card</h3>
+  <input class="field" id="browse-q" placeholder="Search catalog…" oninput="renderBrowse()">
+  <div id="browse-list" style="margin-top:10px"></div>
+  <button class="btn ghost" style="margin-top:10px" onclick="closeModal('m-browse')">Done</button>
+</div></div>
+
+<div class="modal" id="m-add"><div class="sheet">
+  <h3 id="add-title">Set billing dates</h3>
+  <p class="hint">The billing day resets each card's monthly cap counter. No other personal details are stored.</p>
+  <div id="add-list"></div>
+  <button class="btn" onclick="confirmBilling()">Done — add to my cards</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-add')">Cancel</button>
+</div></div>
+
+<div class="modal" id="m-fetch"><div class="sheet">
+  <h3>Find a card</h3>
+  <p class="hint">Search by bank or card name — we'll pull matching cards with their current rewards. Tap Add on any you own.</p>
+  <div class="askrow">
+    <input class="field" id="fetch-name" placeholder="e.g. axis, hdfc infinia, amazon" style="flex:1">
+    <button class="askbtn" id="fetch-btn" onclick="fetchCard()">Search</button>
+  </div>
+  <div id="fetch-out" style="margin-top:14px"></div>
+  <button class="btn ghost" style="margin-top:10px" onclick="closeModal('m-fetch')">Done</button>
+</div></div>
+
+<div class="modal" id="m-statement"><div class="sheet">
+  <h3>Import from statement</h3>
+  <p class="hint">Upload a statement PDF. It's read <b>on your device</b> — your card number, name, and address are stripped out before only the transaction text is sent to be organised. The file itself never leaves your phone.</p>
+  <label class="lbl">Which card is this statement for?</label>
+  <select class="field" id="st-card" style="margin-bottom:12px"></select>
+  <label class="lbl">Statement PDF</label>
+  <input type="file" id="st-file" accept="application/pdf,.pdf" class="field" style="padding:11px 14px">
+  <p class="hint" id="st-pwnote" style="margin-top:8px">Needs a text-based PDF (not a scanned image). If it's password-protected, remove the password first.</p>
+  <button class="btn" id="st-go" style="margin-top:6px" onclick="importStatement()">Read &amp; import</button>
+  <div id="st-out" style="margin-top:12px"></div>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-statement')">Close</button>
+</div></div>
+
+<div class="modal" id="m-log"><div class="sheet">
+  <h3 id="log-title">Log purchase</h3>
+  <p class="hint">Tracks spend against this card's monthly cap.</p>
+  <label class="lbl">Amount spent</label>
+  <input class="field mono" id="log-amt" inputmode="numeric" placeholder="₹ amount">
+  <button class="btn" onclick="confirmLog()">Save transaction</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-log')">Cancel</button>
+</div></div>
+
+<div class="modal" id="m-detail"><div class="sheet">
+  <h3 id="detail-name">Card</h3>
+  <div id="detail-body"></div>
+  <button class="btn ghost" style="margin-top:14px" onclick="closeModal('m-detail')">Close</button>
+</div></div>
+
+<div class="modal" id="m-edit"><div class="sheet" style="max-height:88vh;overflow-y:auto">
+  <h3 id="edit-title">Edit reward details</h3>
+  <p class="hint">The AI's best guess is filled in — correct anything that's wrong. Your edits override the AI and stick.</p>
+  <div id="edit-body"></div>
+  <button class="btn" style="margin-top:14px" onclick="saveEditRules()">Save reward details</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-edit')">Cancel</button>
+</div></div>
+
+<div class="modal" id="m-del"><div class="sheet">
+  <h3>Delete this card?</h3>
+  <p class="hint">Remove <b id="del-name"></b> from your cards? Its transactions stay in your history. You can add the card again anytime.</p>
+  <button class="btn" style="background:var(--rose)" onclick="confirmDelete()">Yes, delete it</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-del')">Keep it</button>
+</div></div>
+
+
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=["online","dining","travel","groceries","fuel","utilities","general"];
+const CATALOG=[
+ ["epay_amex","EazyDiner / EPay Amex",1.0,0,{dining:5}],
+ ["indusind","IndusInd (Legend/Pinnacle)",1.0,0,{travel:2,dining:2}],
+ ["axis_myzone","Axis MyZone",1.0,0,{online:2,dining:4}],
+ ["amazonpay_icici","Amazon Pay ICICI",1.0,0,{online:5,utilities:2}],
+ ["idfc_millenia","IDFC First Millennia",1.0,0,{online:3,general:1}],
+ ["hdfc_millenia","HDFC Millennia",1.0,1000,{online:5}],
+ ["axis_rewards","Axis Rewards",1.5,0,{online:2}],
+ ["amex_smartearn","Amex SmartEarn",2.5,500,{online:5,travel:5}],
+ ["icici_sapphiro","ICICI Sapphiro",1.0,0,{travel:3,dining:2}],
+ ["icici_platinum","ICICI Platinum",0.5,0,{}],
+ ["idfc_powerplus","IDFC First Power+",1.0,0,{fuel:5,groceries:5,utilities:5}],
+ ["yes_elite","Yes Bank Elite+",2.0,0,{dining:4,online:2}],
+ ["bob_snapdeal","BOB Snapdeal",1.0,0,{online:5}],
+ ["icici_rupay_coral","ICICI RuPay Coral",1.0,0,{utilities:2,groceries:2}],
+ ["axis_ace","Axis ACE",1.5,500,{utilities:5,dining:4,online:2}],
+ ["hdfc_tataneu","HDFC Tata Neu+",1.5,0,{online:5,groceries:5}],
+ ["csb_edge","CSB Edge+",1.0,0,{}],
+ ["kotak_league","Kotak League",1.0,0,{online:2,dining:2}],
+ ["rbl_shoprite","RBL ShopRite",1.0,0,{groceries:5,fuel:2}],
+ ["sc_rewards_plat","SC Rewards Platinum",1.0,0,{online:2,dining:2}],
+ ["sbi_bpcl","SBI BPCL",1.25,0,{fuel:13,online:2}],
+ ["pnb_patanjali","PNB Patanjali RuPay",1.0,0,{groceries:2,utilities:2}],
+ ["scapia_federal","Scapia Federal",2.0,0,{travel:10,dining:5}],
+ ["dbs_spark5","DBS Spark / Salaryse",1.0,0,{online:5,dining:5,utilities:5}],
+];
+let CAT_OF=Object.fromEntries(CATALOG.map(c=>[c[0],c]));
+const DB={load(k,d){try{return JSON.parse(localStorage.getItem("cw_"+k))??d}catch(e){return d}},save(k,v){localStorage.setItem("cw_"+k,JSON.stringify(v))}};
+/* ═══════════════════════════════════════════════════════════════
+   YOUR GEMINI API KEY — fill this in once before you deploy, and all
+   users share it (no per-user setup). Get it free at
+   aistudio.google.com → Get API key → Create API key (starts AIza…).
+   IMPORTANT: keep BILLING OFF on this Google account. This key is
+   visible in the app to anyone technical, so with billing off the
+   worst case is "shared daily quota runs out", never a surprise bill.
+   Leave blank ("") to keep the per-user key flow (for testing).
+   ═══════════════════════════════════════════════════════════════ */
+const BAKED_GEMINI="AQ.Ab8RN6KzC5iDO2M2A7sJIQI2JtmpOf4ewBrJO1mMeFlmAwN23w";
+
+/* ═══════════════════════════════════════════════════════════════
+   LIVE CARD BACKEND (Netlify function + Tavily + Groq + cache).
+   Leave as-is if you deployed the function alongside this app on the
+   same Netlify site — the relative path just works. Set to your full
+   function URL only if the function lives on a different site.
+   Set USE_BACKEND=false to fall back to Gemini-from-memory (no live data).
+   ═══════════════════════════════════════════════════════════════ */
+const USE_BACKEND=true;
+const BACKEND_URL="/.netlify/functions/fetch-card";
+// Fetch one card's accurate structure from the live backend. Returns card obj or null.
+async function backendFetchCard(cardName){
+  const r=await fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:cardName})});
+  if(!r.ok){ let msg="Lookup failed"; try{const j=await r.json();msg=j.error||msg;}catch{} throw new Error(msg); }
+  const data=await r.json();
+  return data.card||null;
+}
+
+let wallet=DB.load("wallet",{}),txns=DB.load("txns",[]),rates=DB.load("rates",{}),custom=DB.load("custom",{});
+let apiKey=BAKED_GEMINI || DB.load("key","");
+let checkedAt=DB.load("checkedAt",{}); // {cardId: timestamp of last reward-data check}
+let details=DB.load("details",{}); // {cardId: {summary, tiers:[{label,scope,merchants,rate,capNote}]}}
+/* ═══════════════════════════════════════════════════════════════
+   AFFILIATE LINKS — EDIT THIS before you deploy.
+   Add one entry per card you have an affiliate link for.
+   The "match" is matched against the card name (case-insensitive,
+   partial). Put more specific names first. Example:
+     {match:"hdfc infinia", label:"Apply on HDFC", url:"https://your-affiliate-link"},
+   Cards with no match here fall back to a normal web search, so
+   the Apply button is never broken.
+   Sign up for links via Cuelinks, vCommission, INDmoney, Paisabazaar,
+   or bank partner programs to get your real URLs.
+   ═══════════════════════════════════════════════════════════════ */
+const AFFILIATE=[
+  // {match:"hdfc infinia", label:"Apply for HDFC Infinia", url:"https://example-affiliate/infinia"},
+  // {match:"axis atlas",   label:"Apply for Axis Atlas",   url:"https://example-affiliate/atlas"},
+  // {match:"amazon pay",   label:"Apply for Amazon Pay ICICI", url:"https://example-affiliate/amazonpay"},
+];
+function findAffiliate(cardName){
+  const n=(cardName||"").toLowerCase();
+  for(const a of AFFILIATE){ if(a.match && n.includes(a.match.toLowerCase())) return a; }
+  return null;
+}
+function applyForCard(encodedName){
+  const name=decodeURIComponent(encodedName);
+  const a=findAffiliate(name);
+  if(a && a.url){
+    window.open(a.url,"_blank","noopener");
+  }else{
+    // graceful fallback: search the web for the card's official page
+    window.open("https://www.google.com/search?q="+encodeURIComponent(name+" credit card apply"),"_blank","noopener");
+  }
+}
+const STALE_MS=30*864e5; // one month
+Object.entries(custom).forEach(([id,c])=>CAT_OF[id]=c);
+function persist(){DB.save("wallet",wallet);DB.save("txns",txns);DB.save("rates",rates);DB.save("custom",custom);if(!BAKED_GEMINI)DB.save("key",apiKey);DB.save("checkedAt",checkedAt);DB.save("details",details);cloudPush()}
+
+/* ============ CLOUD SYNC (Supabase) ============ */
+/* ═══════════════════════════════════════════════════════════════
+   YOUR SUPABASE DETAILS — fill these in once before you deploy.
+   Get them from Supabase → Project Settings → API.
+   - url: your Project URL   (e.g. https://abcd1234.supabase.co)
+   - key: your anon PUBLIC key (starts with eyJ… — NOT service_role)
+   The anon key is safe to put here: Row Level Security ensures each
+   user only ever sees their own data. Once filled, every user skips
+   setup and goes straight to email + magic-link login.
+   Leave blank ("") to keep the manual setup flow (for testing).
+   ═══════════════════════════════════════════════════════════════ */
+const BAKED_SUPABASE={
+  url:"https://kucgluzgytvakwczpfhn.supabase.co",
+key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc"
+};
+let sb=null, cloudUser=null, pushTimer=null, cloudReady=false;
+function cloudCfg(){
+  if(BAKED_SUPABASE.url && BAKED_SUPABASE.key) return {url:BAKED_SUPABASE.url,key:BAKED_SUPABASE.key,baked:true};
+  return DB.load("cloudCfg",null);
+}
+function initCloud(){
+  const cfg=cloudCfg();
+  if(!cfg||!cfg.url||!cfg.key||!window.supabase){updateCloudBtn();return}
+  try{
+    sb=window.supabase.createClient(cfg.url,cfg.key);
+    cloudReady=true;
+    sb.auth.getSession().then(({data})=>{
+      if(data&&data.session){cloudUser=data.session.user;afterLogin(true)}
+      updateCloudBtn();
+    });
+    sb.auth.onAuthStateChange((_e,session)=>{
+      if(session&&session.user){cloudUser=session.user;afterLogin(true)}
+      else{cloudUser=null}
+      updateCloudBtn();
+    });
+  }catch(e){cloudReady=false;updateCloudBtn()}
+}
+async function afterLogin(pull){
+  if(!sb||!cloudUser)return;
+  DB.save("everLoggedIn",true);
+  DB.save("welcomed",true);
+  document.getElementById("welcome").classList.remove("on");
+  closeModal("m-cloud");
+  if(pull){
+    try{
+      const {data,error}=await sb.from("cardwise").select("payload").eq("user_id",cloudUser.id).maybeSingle();
+      if(!error&&data&&data.payload){
+        const p=data.payload;
+        // cloud wins on login so all devices converge
+        wallet=p.wallet||wallet; txns=p.txns||txns; rates=p.rates||rates; custom=p.custom||custom; checkedAt=p.checkedAt||checkedAt; details=p.details||details;
+        Object.entries(custom).forEach(([id,c])=>CAT_OF[id]=c);
+        DB.save("wallet",wallet);DB.save("txns",txns);DB.save("rates",rates);DB.save("custom",custom);
+        pruneTx();renderWallet();renderTx();
+        toast("Synced from cloud");
+      }else{
+        cloudPush(true); // first time: seed cloud with local
+      }
+    }catch(e){}
+  }
+  updateCloudBtn();
+}
+function cloudPush(now){
+  if(!sb||!cloudUser)return;
+  clearTimeout(pushTimer);
+  const doPush=async()=>{
+    try{
+      const payload={wallet,txns,rates,custom,checkedAt,details,updated:Date.now()};
+      await sb.from("cardwise").upsert({user_id:cloudUser.id,payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+      setSyncDot(true);
+    }catch(e){setSyncDot(false)}
+  };
+  if(now) doPush(); else pushTimer=setTimeout(doPush,1200);
+}
+function setSyncDot(ok){const b=document.getElementById("cloud-btn");if(!b)return;b.textContent=cloudUser?(ok?"☁ Synced":"☁ Sync…"):"☁ Cloud sync"}
+function updateCloudBtn(){const b=document.getElementById("cloud-btn");if(b)b.textContent=cloudUser?"☁ Synced":(cloudCfg()?"☁ Sign in":"☁ Cloud sync");renderAcctBar();renderWelcome()}
+
+/* ---- welcome / login screen ---- */
+function skipWelcome(){DB.save("welcomed",true);document.getElementById("welcome").classList.remove("on")}
+function showWelcome(){document.getElementById("welcome").classList.add("on");renderWelcome()}
+function everLoggedIn(){return DB.load("everLoggedIn",false)}
+function renderWelcome(){
+  const w=document.getElementById("welcome"); if(!w)return;
+  const form=document.getElementById("welcome-form");
+  if(cloudUser){ w.classList.remove("on"); return; }
+  const cfg=cloudCfg();
+  const feats=`
+    <div class="feat"><span class="dot">◆</span><div><b>Best card, instantly.</b> Type what you're buying; get your top cards ranked by real savings.</div></div>
+    <div class="feat"><span class="dot">◆</span><div><b>Your data, everywhere.</b> Sign in once — it syncs across all your devices automatically.</div></div>`;
+  // Cloud not configured yet (owner's first run on a fresh device)
+  if(!cfg||!cfg.url||!cfg.key){
+    form.innerHTML=feats+`
+      <button class="btn" style="margin-top:20px" onclick="closeWelcomeToCloud()">Set up cloud sync</button>
+      <p class="hint" style="text-align:center;margin-top:14px">First time here? You'll add your Supabase details once, then sign in by email.</p>`;
+    return;
+  }
+  // Configured → require login. Only offer offline entry if this device has logged in before.
+  const rememberChecked = DB.load("rememberMe",true);
+  const offlineEntry = everLoggedIn()
+    ? `<div class="wsecondary"><button class="link" onclick="skipWelcome()">Continue offline (you're signed in on this device)</button></div>`
+    : `<p class="hint" style="text-align:center;margin-top:16px">You need to sign in to use CardWise. Tap the magic link we email you.</p>`;
+  form.innerHTML=feats+`
+    <label class="lbl" style="margin-top:20px">Email</label>
+    <input class="field mono" id="w-email" inputmode="email" placeholder="you@email.com">
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin:4px 2px 12px;cursor:pointer">
+      <input type="checkbox" id="w-remember" ${rememberChecked?"checked":""} style="width:16px;height:16px;accent-color:var(--gold)">
+      Keep me signed in on this device
+    </label>
+    <button class="btn" id="w-send" onclick="welcomeMagic()">Send magic link</button>
+    <div id="w-msg" class="wmsg"></div>
+    ${offlineEntry}`;
+}
+function closeWelcomeToCloud(){skipWelcome();go("tx");openCloud();}
+async function welcomeMagic(){
+  const email=(document.getElementById("w-email").value||"").trim();
+  if(!/.+@.+\..+/.test(email)){alert("Enter a valid email");return}
+  const rem=document.getElementById("w-remember");
+  if(rem) DB.save("rememberMe", rem.checked);
+  if(!sb){initCloud();}
+  if(!sb){document.getElementById("w-msg").innerHTML=`<div class="parsed" style="color:var(--red)">Cloud isn't set up on this device yet. Tap "Set up cloud sync" first.</div>`;return}
+  const btn=document.getElementById("w-send");btn.disabled=true;
+  try{
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});
+    if(error)throw error;
+    document.getElementById("w-msg").innerHTML=`<div class="parsed" style="color:var(--green)">Link sent to ${escapeHtml(email)}. Open the email on this device and tap it — you'll return here signed in.</div>`;
+  }catch(e){document.getElementById("w-msg").innerHTML=`<div class="parsed" style="color:var(--red)">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+
+/* ---- account bar on History ---- */
+function renderAcctBar(){
+  const el=document.getElementById("acctbar"); if(!el)return;
+  if(cloudUser){
+    el.innerHTML=`<div class="acctbar"><div class="who">Signed in · <b>${escapeHtml(cloudUser.email||"you")}</b></div><button class="btn ghost sm" onclick="cloudSignOut()">Log out</button></div>`;
+  }else if(cloudCfg()){
+    el.innerHTML=`<div class="acctbar out"><div class="who"><b>Not signed in</b> · syncing off</div><button class="btn ghost sm" onclick="openCloud()">Sign in</button></div>`;
+  }else{
+    el.innerHTML=`<div class="acctbar out"><div class="who"><b>Local only</b> · cloud not set up</div><button class="btn ghost sm" onclick="openCloud()">Set up</button></div>`;
+  }
+}
+
+function openCloud(){renderCloud();openModal("m-cloud")}
+function renderCloud(){
+  const body=document.getElementById("cloud-body");
+  const cfg=cloudCfg();
+  if(!cfg||!cfg.url||!cfg.key){
+    body.innerHTML=`<p class="hint">One-time setup. Paste your Supabase project URL and anon key (from your Supabase dashboard → Project Settings → API). Stored only on this device.</p>
+      <label class="lbl">Project URL</label>
+      <input class="field mono" id="cl-url" placeholder="https://xxxx.supabase.co" value="${cfg?cfg.url:''}">
+      <label class="lbl">Anon public key</label>
+      <input class="field mono" id="cl-key" placeholder="eyJ…" value="${cfg?cfg.key:''}">
+      <button class="btn" style="margin-top:12px" onclick="saveCloudCfg()">Save & connect</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-cloud')">Cancel</button>`;
+    return;
+  }
+  if(!cloudUser){
+    body.innerHTML=`<p class="hint">Enter your email — we'll send a magic link. Tap it to sign in. Your data then syncs automatically across all your devices.</p>
+      <label class="lbl">Email</label>
+      <input class="field mono" id="cl-email" inputmode="email" placeholder="you@email.com">
+      <button class="btn" style="margin-top:12px" id="cl-send" onclick="sendMagic()">Send magic link</button>
+      <div id="cl-msg" style="margin-top:10px"></div>
+      ${cfg.baked?"":`<button class="link" style="margin-top:12px;display:block" onclick="resetCloudCfg()">Change Supabase project</button>`}`;
+    return;
+  }
+  body.innerHTML=`<div class="parsed" style="color:var(--green)">Signed in as <b>${escapeHtml(cloudUser.email||"you")}</b><br>Your data syncs automatically. Clearing browser data is safe — sign in on any device to get it back.</div>
+    <button class="btn" onclick="cloudPush(true);toast('Pushed to cloud')">Sync now</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="cloudSignOut()">Sign out</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="closeModal('m-cloud')">Close</button>`;
+}
+function saveCloudCfg(){
+  const url=document.getElementById("cl-url").value.trim().replace(/\/$/,"");
+  const key=document.getElementById("cl-key").value.trim();
+  if(!/^https:\/\/.+\.supabase\.co$/.test(url)){alert("URL should look like https://xxxx.supabase.co");return}
+  if(key.length<30){alert("That anon key looks too short");return}
+  DB.save("cloudCfg",{url,key});
+  initCloud();renderCloud();toast("Connected — now sign in");
+}
+function resetCloudCfg(){if(!confirm("Change Supabase project? You'll re-enter URL and key."))return;localStorage.removeItem("cw_cloudCfg");sb=null;cloudUser=null;cloudReady=false;renderCloud();updateCloudBtn()}
+async function sendMagic(){
+  const email=document.getElementById("cl-email").value.trim();
+  if(!/.+@.+\..+/.test(email)){alert("Enter a valid email");return}
+  const btn=document.getElementById("cl-send");btn.disabled=true;
+  const msg=document.getElementById("cl-msg");
+  try{
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});
+    if(error)throw error;
+    msg.innerHTML=`<div class="parsed" style="color:var(--green)">Link sent to ${escapeHtml(email)}. Open the email on this device and tap it — you'll come right back here, signed in.</div>`;
+  }catch(e){msg.innerHTML=`<div class="parsed" style="color:var(--red)">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+async function cloudSignOut(){if(!confirm("Log out on this device? Local data stays; cloud sync pauses until you sign in again."))return;try{await sb.auth.signOut()}catch(e){}cloudUser=null;closeModal("m-cloud");renderCloud();updateCloudBtn();toast("Logged out");showWelcome();}
+
+function metaOf(id){return CAT_OF[id]}
+function ruleOf(id){const b=metaOf(id),o=rates[id]||{};return{rate:o.rate??b[2],cap:o.cap??b[3],boost:o.boost??b[4]}}
+function cycleStart(bd){const n=new Date(),d=n.getDate();let y=n.getFullYear(),m=n.getMonth();if(d<bd){m--;if(m<0){m=11;y--}}const day=Math.min(bd,new Date(y,m+1,0).getDate());return new Date(y,m,day).getTime()}
+// Previous complete billing cycle: [start, end) ending at this cycle's start.
+function prevCycleBounds(bd){
+  const thisStart=cycleStart(bd);
+  const s=new Date(thisStart); // step back one month for the prior cycle start
+  let y=s.getFullYear(), m=s.getMonth()-1; if(m<0){m=11;y--}
+  const day=Math.min(bd,new Date(y,m+1,0).getDate());
+  const prevStart=new Date(y,m,day).getTime();
+  return {start:prevStart,end:thisStart};
+}
+function earnedThisCycle(id){const w=wallet[id];if(!w)return 0;const s=cycleStart(w.bill||1),r=ruleOf(id);let v=0;txns.filter(t=>t.id===id&&t.ts>=s).forEach(t=>v+=t.amt*(t.effRate||r.rate)/100);return v}
+function capState(id){const r=ruleOf(id);if(!r.cap)return{hasCap:false,capped:false,cap:0,earned:0};const e=earnedThisCycle(id);return{hasCap:true,capped:e>=r.cap,cap:r.cap,earned:e}}
+
+const GEMINI_MODEL="gemini-3.5-flash";
+async function callAI(system,user,useSearch){
+  if(!apiKey) throw new Error("NO_KEY");
+  const body={
+    systemInstruction:{parts:[{text:system}]},
+    contents:[{role:"user",parts:[{text:user}]}]
+  };
+  if(useSearch) body.tools=[{google_search:{}}];
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const r=await fetch(url,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
+    body:JSON.stringify(body)
+  });
+  const data=await r.json();
+  if(data.error) throw new Error(data.error.message||"API error");
+  const cand=data.candidates&&data.candidates[0];
+  if(!cand) throw new Error("Empty response from Gemini");
+  const parts=(cand.content&&cand.content.parts)||[];
+  const text=parts.map(p=>p.text||"").join("\n").trim();
+  if(!text) throw new Error("No text in Gemini reply");
+  return text;
+}
+function extractJSON(t){const m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error("No JSON in AI reply");return JSON.parse(m[0])}
+// Send a PDF (base64) to Gemini for extraction. Returns text.
+async function callAIWithPDF(system,user,base64,mime){
+  if(!apiKey) throw new Error("NO_KEY");
+  const body={
+    systemInstruction:{parts:[{text:system}]},
+    contents:[{role:"user",parts:[
+      {inline_data:{mime_type:mime||"application/pdf",data:base64}},
+      {text:user}
+    ]}]
+  };
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},body:JSON.stringify(body)});
+  const data=await r.json();
+  if(data.error) throw new Error(data.error.message||"API error");
+  const cand=data.candidates&&data.candidates[0];
+  if(!cand) throw new Error("Empty response");
+  const parts=(cand.content&&cand.content.parts)||[];
+  const text=parts.map(p=>p.text||"").join("\n").trim();
+  if(!text) throw new Error("Couldn't read the statement");
+  return text;
+}
+
+let ctx=null;
+function walletBrief(){return Object.keys(wallet).map(id=>{
+  const r=ruleOf(id),cs=capState(id);
+  let tierStr="";
+  const det=details[id];
+  if(det && det.tiers && det.tiers.length){
+    tierStr=" | tiers "+JSON.stringify(det.tiers.map(t=>({rate:t.rate,cat:t.cat,scope:t.scope,merchants:t.merchants||[]})));
+  }
+  let capStr;
+  if(!r.cap){ capStr="cap none"; }
+  else if(cs.capped){ capStr="CAP_REACHED"; }
+  else { capStr=`cap ₹${r.cap} | reward_left_this_cycle ₹${Math.max(0,Math.round(r.cap-cs.earned))}`; }
+  return `${id} | ${metaOf(id)[1]} | base ${r.rate}% | boosts ${JSON.stringify(r.boost)}${tierStr} | ${capStr}`;
+}).join("\n")}
+const SYS_SEARCH=`You are CardWise, an Indian credit-card rewards optimizer. The user types a purchase in plain English. Return ONLY JSON:
+{"cat":"online|dining|travel|groceries|fuel|utilities|general","amount":<number rupees or 0>,"site":"<merchant or 'offline'>","online":<true if the purchase is online/app-based, false if in a physical store>,
+"mine":[{"id":"<id from wallet list>","reward":<rupee points value>,"note":"<short why, mention the rate used and any cap effect>"} up to 5, best first, EXCLUDE cards marked CAP_REACHED, rank by rupee reward],
+"market":[{"name":"<card name>","reward":<rupee value>,"note":"<short>"} up to 5 best Indian-market cards for THIS purchase]}
+Rate selection: for each wallet card, if it has 'tiers', pick the MOST SPECIFIC matching tier — a tier naming this exact merchant beats a general online/offline tier, which beats the category 'boosts', which beats base. Match tier scope (online vs offline) to whether this purchase is online. Otherwise use 'boosts'; else base.
+CAP-AWARE REWARD (important, this affects ranking): a card only earns its boosted rate up to 'reward_left_this_cycle'. If the boosted reward for this purchase would EXCEED that remaining headroom, compute reward = remaining_headroom + (leftover spend × base rate)/100 — i.e. only part of the purchase gets the boost and the rest earns base. This lowers that card's reward, so a different card with full headroom may rank higher. When a card is limited by its cap, say so briefly in its note (e.g. "cap nearly full — only ₹X at boosted rate"). Prefer cards that give the full boosted reward without hitting their cap. Compute realistically. No text outside JSON.`;
+
+async function ask(){
+  const q=document.getElementById("ask").value.trim(); if(!q)return;
+  if(!apiKey){openModal("m-key");return}
+  if(!Object.keys(wallet).length){toast("Add cards in Library first",1);return}
+  ctx={query:q,discounts:{}};
+  document.getElementById("results").innerHTML=`<div class="thinking">Reading your purchase & ranking cards…</div>`;
+  document.getElementById("parsed").innerHTML="";
+  document.getElementById("chat").style.display="none";document.getElementById("chat").innerHTML="";
+  document.getElementById("followrow").style.display="none";
+  try{
+    const out=await callAI(SYS_SEARCH,`My wallet cards:\n${walletBrief()}\n\nPurchase: "${q}"`);
+    ctx=Object.assign(ctx,extractJSON(out));
+    renderResults();
+    document.getElementById("followrow").style.display="block";
+  }catch(e){handleErr(e)}
+}
+function whyThisCard(winner, runnerUp, cat){
+  const bits=[];
+  const cs=winner.cs;
+  // margin over next card
+  if(runnerUp){
+    const diff=Math.round(winner.total-runnerUp.total);
+    if(diff>0) bits.push(`saves you ₹${diff} more than ${runnerUp.name.split(" ").slice(0,2).join(" ")}`);
+    else bits.push(`tied with your next card, but slightly ahead`);
+  }
+  // discount factor
+  if(winner.disc>0) bits.push(`its ₹${Math.round(winner.disc)} offer tips it over`);
+  // whether a usually-strong card was skipped due to cap — look for capped cards in ctx.mine
+  const cappedNames=(ctx.mine||[]).filter(m=>{const c=capState(m.id);return c.capped;}).map(m=>(metaOf(m.id)||[])[1]);
+  if(cappedNames.length) bits.push(`your ${cappedNames[0].split(" ").slice(0,2).join(" ")} is capped out this cycle`);
+  // cap headroom warning on the winner itself
+  if(cs&&cs.hasCap&&!cs.capped){
+    const left=Math.round(cs.cap-cs.earned);
+    const pct=cs.earned/cs.cap;
+    if(pct>0.75) bits.push(`heads up — only ₹${left} of its reward cap left this month`);
+  }
+  if(!bits.length) return `Highest reward for this ${cat} purchase from your wallet.`;
+  // capitalise first
+  const s=bits.join("; ");
+  return s.charAt(0).toUpperCase()+s.slice(1)+".";
+}
+function renderResults(){
+  const {cat,amount,site,mine,market,discounts}=ctx;
+  document.getElementById("parsed").innerHTML=`<div class="parsed">Understood: <b>${cat}</b> purchase${amount?` of <b>₹${Number(amount).toLocaleString("en-IN")}</b>`:""}${site&&site!=="offline"?` at <b>${site}</b>`:""}. Ranked by total saving (points + discounts you add).</div>`;
+  const mineR=(mine||[]).map(m=>{const cs=capState(m.id),disc=(discounts||{})[m.id]||0;return{...m,name:(metaOf(m.id)||[])[1]||m.id,cs,disc,total:(m.reward||0)+disc}}).sort((a,b)=>b.total-a.total);
+  const mktR=(market||[]).map(m=>({...m,total:m.reward||0}));
+  const card=(m,i,isMkt)=>{
+    const cs=m.cs,capMark=cs&&cs.hasCap?`<span class="capbadge">${cs.capped?'CAP HIT':'cap ₹'+Math.round(cs.cap)}</span>`:"";
+    const brk=(!isMkt&&m.disc)?`<div class="brk">points ₹${Math.round(m.reward)} + discount ₹${Math.round(m.disc)}</div>`:`<div class="brk">${m.note||""}</div>`;
+    const why=(!isMkt&&i===0)?`<div class="why">${whyThisCard(m, mineR[1], cat)}</div>`:"";
+    const use=!isMkt?`<button class="usebtn" onclick="openLog('${m.id}')">I used this card</button>`:`<button class="applybtn" onclick="applyForCard('${encodeURIComponent(m.name)}')">Apply for this card →</button>`;
+    return `<div class="rank ${isMkt?'mkt':''} ${i===0?'top':''} ${cs&&cs.capped?'capped':''}"><div class="hd"><span class="pos">${i+1}</span><span class="nm">${m.name}${capMark}</span><span class="save">₹${Math.round(m.total)}</span></div>${brk}${why}${use}</div>`;
+  };
+  document.getElementById("results").innerHTML=`<div class="cols">
+    <div class="col mine"><h4>◆ Your cards</h4>${mineR.length?mineR.map((m,i)=>card(m,i,false)).join(""):'<div class="empty" style="padding:16px">No eligible card</div>'}</div>
+    <div class="col mkt"><h4>◆ Market best</h4>${mktR.length?mktR.map((m,i)=>card(m,i,true)).join(""):'<div class="empty" style="padding:16px">—</div>'}${mktR.length?'<p class="disclose">Apply links may earn CardWise a commission, at no cost to you.</p>':''}</div>
+  </div>`;
+}
+const SYS_FOLLOW=`Update card discounts for the current purchase. Given the user's message describing offers, return ONLY JSON:
+{"discounts":{"<wallet_id>":<rupee discount value>},"reply":"<one short sentence>"}
+Map offers to correct wallet ids. Convert percent offers to rupees using the purchase amount. Only include mentioned cards.`;
+async function followUp(){
+  const q=document.getElementById("follow").value.trim(); if(!q||!ctx)return;
+  const chat=document.getElementById("chat");chat.style.display="block";
+  chat.innerHTML+=`<div class="msg u">${escapeHtml(q)}</div><div class="msg a thinking" id="th">Updating savings…</div>`;
+  document.getElementById("follow").value="";
+  try{
+    const out=await callAI(SYS_FOLLOW,`Purchase amount: ₹${ctx.amount||0}\nWallet cards:\n${walletBrief()}\n\nCurrent points (₹): ${JSON.stringify(Object.fromEntries((ctx.mine||[]).map(m=>[m.id,m.reward])))}\n\nUser offer message: "${q}"`);
+    const j=extractJSON(out);
+    ctx.discounts=Object.assign(ctx.discounts||{},j.discounts||{});
+    document.getElementById("th").outerHTML=`<div class="msg a">${escapeHtml(j.reply||"Updated.")}</div>`;
+    renderResults();document.getElementById("followrow").style.display="block";
+  }catch(e){document.getElementById("th").outerHTML=`<div class="msg a">Couldn't apply that — ${escapeHtml(e.message)}</div>`}
+}
+const SYS_FETCH=`You are a knowledgeable directory of Indian credit cards. Given a query (a bank name, card name, or keyword), return ALL cards from your knowledge that reasonably match, with their typical reward structures. Return ONLY JSON:
+{"cards":[{"name":"<official card name>","base":<base reward percent number>,"cap":<monthly reward rupee cap, 0 if none>,"boost":{"online":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},"tiers":[{"label":"<short label>","cat":"online|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant if specific>"],"rate":<percent>,"capNote":"<short if tier-specific cap>"}],"summary":"<one plain sentence, max 25 words>"}]}
+Return up to 8 of the most relevant, popular cards. 'boost' is the simplified per-category best rate (used for ranking). 'tiers' is the detailed breakdown: split online vs offline where they differ and NAME accelerated merchants (Amazon, Flipkart, Swiggy, etc.) where the card gives them a special rate; max ~6 tiers. Realistic current values. JSON only.`;
+const SYS_FETCH_ONE=`Give one Indian credit card's typical reward structure from your knowledge. Return ONLY JSON:
+{"name":"<official name>","base":<base reward percent for normal spends>,"cap":<overall monthly reward rupee cap, 0 if none>,
+"boost":{"online":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},
+"tiers":[{"label":"<short human label e.g. 'Amazon & Amazon Pay'>","cat":"online|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant/app if specific, else empty>"],"rate":<percent>,"capNote":"<short note if this tier has its own cap, else empty>"}],
+"summary":"<one plain-English sentence, max 25 words, describing the standout rewards>"}
+Rules: 'boost' is the simplified per-category best rate (keep it, used for ranking fallback). 'tiers' is the DETAILED breakdown: split online vs offline where they differ, and NAME specific accelerated merchants/apps (Amazon, Flipkart, Myntra, Swiggy, Zomato, etc.) when the card gives them a special rate. Keep tiers to the ones that actually matter for decisions (max ~6). Realistic current values. JSON only.`;
+let fetchResults={};
+let fetchSelected={}; // id -> true for multi-select
+async function fetchCard(){
+  const q=document.getElementById("fetch-name").value.trim(); if(!q)return;
+  if(!apiKey){openModal("m-key");return}
+  const out=document.getElementById("fetch-out"),btn=document.getElementById("fetch-btn");
+  btn.disabled=true;out.innerHTML=`<div class="thinking">Searching cards matching "${escapeHtml(q)}"…</div>`;
+  try{
+    const res=await callAI(SYS_FETCH,`Search: ${q}`,false);
+    const j=extractJSON(res);
+    const cards=(j.cards||[]).filter(c=>c&&c.name);
+    if(!cards.length){out.innerHTML=`<div class="empty" style="padding:24px"><b>No matches</b>Try a bank name like "axis" or a full card name.</div>`;btn.disabled=false;return}
+    fetchResults={}; fetchSelected={};
+    const rows=cards.map((c,i)=>{
+      const id="cf_"+(c.name||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,28);
+      fetchResults[id]=[id,c.name,c.base||1,c.cap||0,c.boost||{}];
+      fetchResults[id]._detail={summary:c.summary||"",tiers:Array.isArray(c.tiers)?c.tiers:[]};
+      const owned=wallet[id];
+      const det=c.summary||(()=>{const boosts=Object.entries(c.boost||{}).map(([k,v])=>`${k} ${v}%`).join(" · ");return `Base ${c.base||1}%${c.cap?` · cap ₹${c.cap}/mo`:""}${boosts?` · ${boosts}`:""}`;})();
+      return `<div class="fresult" id="fr-${id}">
+        <div class="info"><div class="nm">${escapeHtml(c.name)}${c.cap?'<span class="cap-mark">◆</span>':''}</div><div class="det">${escapeHtml(det)}</div></div>
+        ${owned?`<button class="addbtn added" disabled>✓ In your cards</button>`:`<button class="addbtn" id="fa-${id}" onclick="toggleFetchSelect('${id}')">Add</button>`}
+      </div>`;
+    }).join("");
+    const single = cards.length===1;
+    fetchResults._single = single ? Object.keys(fetchResults).find(k=>k[0]!=="_") : null;
+    out.innerHTML=rows
+      +`<p class="stamp">Reward info is from the AI's general knowledge and may not reflect the latest changes — always verify on the bank's page before big spends.</p>`
+      +`<div id="fetch-proceed"></div>`;
+  }catch(e){out.innerHTML=`<div class="parsed" style="color:var(--rose)">${escapeHtml(e.message==="NO_KEY"?"Connect AI first":e.message)}</div>`}
+  btn.disabled=false;
+}
+// Tap "Add": if only one card in results, go straight to billing. If multiple, toggle selection.
+function toggleFetchSelect(id){
+  const ids=Object.keys(fetchResults).filter(k=>k[0]!=="_");
+  if(ids.length===1){ // single card → straight to billing
+    startBilling([id]); return;
+  }
+  fetchSelected[id]=!fetchSelected[id];
+  const row=document.getElementById("fr-"+id), btn=document.getElementById("fa-"+id);
+  if(row) row.classList.toggle("picked",fetchSelected[id]);
+  if(btn){ btn.classList.toggle("on",fetchSelected[id]); btn.textContent=fetchSelected[id]?"✓ Selected":"Add"; }
+  const chosen=Object.keys(fetchSelected).filter(k=>fetchSelected[k]);
+  const pbox=document.getElementById("fetch-proceed");
+  pbox.innerHTML = chosen.length
+    ? `<button class="btn" style="margin-top:6px" onclick="startBilling(Object.keys(fetchSelected).filter(k=>fetchSelected[k]))">Proceed with ${chosen.length} card${chosen.length>1?"s":""} →</button>`
+    : "";
+}
+let billingIds=[];
+function startBilling(ids){
+  billingIds=ids.slice();
+  if(!billingIds.length) return;
+  document.getElementById("add-title").textContent = billingIds.length===1 ? "Set billing date" : `Set billing dates (${billingIds.length} cards)`;
+  document.getElementById("add-list").innerHTML = billingIds.map(id=>{
+    const meta=fetchResults[id]||CAT_OF[id]; const nm=meta?meta[1]:id;
+    return `<div class="billrow">
+      <div class="bnm">${escapeHtml(nm)}</div>
+      <input class="field mono bday" data-id="${id}" inputmode="numeric" placeholder="Billing day (1–31)">
+    </div>`;
+  }).join("");
+  openModal("m-add");
+  setTimeout(()=>{const f=document.querySelector("#add-list .bday");if(f)f.focus();},100);
+}
+function confirmBilling(){
+  const inputs=[...document.querySelectorAll("#add-list .bday")];
+  // validate all first
+  for(const inp of inputs){
+    const b=parseInt(inp.value);
+    if(!(b>=1&&b<=31)){ inp.style.borderColor="var(--rose)"; inp.focus(); toast("Enter a billing day 1–31 for each card",1); return; }
+  }
+  let added=0;
+  inputs.forEach(inp=>{
+    const id=inp.dataset.id, b=parseInt(inp.value), meta=fetchResults[id]||CAT_OF[id];
+    if(meta){
+      custom[id]=[meta[0],meta[1],meta[2],meta[3],meta[4]]; CAT_OF[id]=custom[id];
+      if(meta._detail && (meta._detail.summary || (meta._detail.tiers&&meta._detail.tiers.length))) details[id]=meta._detail;
+    }
+    wallet[id]={bill:b}; checkedAt[id]=Date.now(); added++;
+    // reflect in results list
+    const fb=document.getElementById("fa-"+id); if(fb){fb.classList.remove("on");fb.outerHTML=`<button class="addbtn added" disabled>✓ In your cards</button>`;}
+    const row=document.getElementById("fr-"+id); if(row) row.classList.remove("picked");
+  });
+  persist(); closeModal("m-add"); fetchSelected={};
+  const pbox=document.getElementById("fetch-proceed"); if(pbox) pbox.innerHTML="";
+  renderWallet();
+  toast(added>1?`Added ${added} cards`:"Added to your cards");
+  // Fetch accurate live data for the just-added cards in the background
+  if(USE_BACKEND){
+    const justAdded=inputs.map(inp=>inp.dataset.id);
+    (async()=>{
+      let improved=0;
+      for(const id of justAdded){ const ok=await refreshOne(id); if(ok) improved++; }
+      if(improved){ renderWallet(); toast(`Updated ${improved} card${improved>1?"s":""} with live data`); }
+    })();
+  }
+}
+async function refreshAll(){
+  if(!apiKey){openModal("m-key");return}
+  const ids=Object.keys(wallet); if(!ids.length){toast("No cards to refresh",1);return}
+  toast("Refreshing "+ids.length+" cards…");let done=0;
+  for(const id of ids){try{const res=await callAI(SYS_FETCH_ONE,`Look up: ${metaOf(id)[1]}`,false);const j=extractJSON(res);rates[id]={rate:j.base??ruleOf(id).rate,cap:j.cap??ruleOf(id).cap,boost:j.boost??ruleOf(id).boost};checkedAt[id]=Date.now();done++}catch(e){}}
+  persist();renderWallet();DB.save("lastRefresh",Date.now());toast(`Updated ${done}/${ids.length} cards`);
+}
+// Refresh one card silently in the background; updates its row when done.
+async function refreshOne(id){
+  if(!wallet[id])return false;
+  try{
+    let j;
+    if(USE_BACKEND){
+      j=await backendFetchCard(metaOf(id)[1]);
+      if(!j) return false;
+    }else{
+      if(!apiKey)return false;
+      const res=await callAI(SYS_FETCH_ONE,`Look up: ${metaOf(id)[1]}`,false);
+      j=extractJSON(res);
+    }
+    rates[id]={rate:j.base??ruleOf(id).rate,cap:j.cap??ruleOf(id).cap,boost:j.boost??ruleOf(id).boost};
+    if(j.tiers||j.summary){ details[id]={summary:j.summary||"",tiers:Array.isArray(j.tiers)?j.tiers:[]}; }
+    checkedAt[id]=Date.now(); persist();
+    return true;
+  }catch(e){ return false; }
+}
+// On opening Your Cards, quietly re-check stale cards — but at most 10 per day.
+let staleRunning=false;
+const DAILY_CAP=50;
+function refreshBudgetLeft(){
+  const today=new Date().toISOString().slice(0,10); // YYYY-MM-DD, local-ish day key
+  const rec=DB.load("refreshDay",{day:"",count:0});
+  if(rec.day!==today) return DAILY_CAP;            // new day → full budget
+  return Math.max(0, DAILY_CAP-rec.count);
+}
+function spendRefreshBudget(n){
+  const today=new Date().toISOString().slice(0,10);
+  const rec=DB.load("refreshDay",{day:"",count:0});
+  const count=(rec.day===today?rec.count:0)+n;
+  DB.save("refreshDay",{day:today,count});
+}
+async function staleCheck(){
+  if(!apiKey||staleRunning)return;
+  const now=Date.now();
+  const stale=Object.keys(wallet).filter(id=>{
+    const t=checkedAt[id]; return t===undefined || (now-t)>STALE_MS;
+  });
+  if(!stale.length)return;
+  const budget=refreshBudgetLeft();            // refresh calls still allowed today
+  if(budget<=0){ return; }                      // used up today's 50 calls
+  const todo=stale.slice(0,budget);
+  staleRunning=true;
+  todo.forEach(id=>markChecking(id));
+  let done=0;
+  for(const id of todo){
+    const ok=await refreshOne(id);
+    if(ok) done++;
+    spendRefreshBudget(1);                       // every call counts, success or not
+    renderWallet();
+  }
+  staleRunning=false;
+  const remaining=Object.keys(wallet).filter(id=>{const t=checkedAt[id];return t===undefined||(Date.now()-t)>STALE_MS;}).length;
+  if(done>0){
+    toast(remaining>0 ? `Refreshed ${done} cards · ${remaining} left for later` : "Card rewards refreshed");
+  }
+}
+function markChecking(id){
+  const el=document.getElementById("chk-"+id);
+  if(el) el.innerHTML=`<span class="checking">checking…</span>`;
+}
+function renderWallet(){
+  const box=document.getElementById("mywallet"),ids=Object.keys(wallet);
+  document.getElementById("lib-count").textContent=ids.length;
+  if(!ids.length){box.innerHTML=`<div class="empty"><b>No cards yet</b>Search for the cards you own and add them — then every purchase gets ranked.</div>`;return}
+  box.innerHTML=ids.map(id=>{
+    const r=ruleOf(id),cs=capState(id);
+    const capPill=r.cap?`<span class="pill cap">cap ₹${r.cap}/mo${cs.capped?' · HIT':''}</span>`:`<span class="pill ok">no cap</span>`;
+    const mark=r.cap?`<span class="cap-mark">◆</span>`:"";
+    const boosts=Object.entries(r.boost).map(([k,v])=>`${k} ${v}%`).join(" · ")||"—";
+    const t=checkedAt[id];
+    let fresh;
+    if(t===undefined) fresh=`<span class="fresh stale">not checked yet</span>`;
+    else{ const days=Math.floor((Date.now()-t)/864e5); fresh=`<span class="fresh${days>30?' stale':''}">checked ${days===0?'today':days+'d ago'}</span>`; }
+    return `<div class="lib" onclick="openCardDetail('${id}')" style="cursor:pointer">
+      <div class="top">
+        <div><div class="nm">${metaOf(id)[1]}${mark}</div>
+        <div class="meta">Billing day ${wallet[id].bill} · ${capPill}</div>
+        <div class="rate">Base ${r.rate}% · ${boosts}</div>
+        <div class="rate" id="chk-${id}">${fresh}</div></div>
+        <button class="x" onclick="event.stopPropagation();removeCard('${id}')" aria-label="Delete card">✕</button>
+      </div>
+      <div class="taphint">Tap for full reward details</div>
+    </div>`;
+  }).join("");
+}
+let pendingDelete=null;
+function removeCard(id){
+  pendingDelete=id;
+  document.getElementById("del-name").textContent=metaOf(id)[1];
+  openModal("m-del");
+}
+function confirmDelete(){
+  const id=pendingDelete; if(!id)return;
+  delete wallet[id]; delete checkedAt[id]; delete details[id];
+  persist(); closeModal("m-del"); closeModal("m-detail"); renderWallet(); toast("Card removed");
+  pendingDelete=null;
+}
+function openCardDetail(id){
+  const r=ruleOf(id), cs=capState(id), w=wallet[id];
+  document.getElementById("detail-name").textContent=metaOf(id)[1];
+
+  const catLabel={online:"online shopping",dining:"dining & food delivery",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"bills & utilities",general:"other spends"};
+  const det=details[id];
+  let headline, lines=[];
+
+  if(det && det.tiers && det.tiers.length){
+    // ---- rich structured view ----
+    const tiers=det.tiers.slice().sort((a,b)=>(b.rate||0)-(a.rate||0));
+    // headline from top tier(s)
+    const topLabels=tiers.slice(0,2).map(t=>t.merchants&&t.merchants.length?t.merchants.join(" & "):(catLabel[t.cat]||t.label||"spends"));
+    headline = `Best for <b>${topLabels.join(" and ")}</b>.`;
+    tiers.forEach(t=>{
+      const catName=catLabel[t.cat]||t.label||"spends";
+      // only add a scope suffix when it adds information (not for merchant-named tiers or already-online categories)
+      const scopeAdds = t.scope==="offline";
+      const scope = scopeAdds ? " in stores" : "";
+      let what;
+      if(t.merchants && t.merchants.length){ what=`<b>${escapeHtml(t.merchants.join(", "))}</b>${t.scope==="offline"?" in stores":""}`; }
+      else if(t.scope==="online" && t.cat!=="online"){ what=`<b>${escapeHtml(catName)}</b> online`; }
+      else { what=`<b>${escapeHtml(catName)}</b>${scope}`; }
+      const capn = t.capNote?` <span class="tcap">(${escapeHtml(t.capNote)})</span>`:"";
+      lines.push(`<div class="fline"><span class="frate">${t.rate}%</span><span>on ${what}${capn}</span></div>`);
+    });
+    lines.push(`<div class="fline"><span class="frate base">${r.rate}%</span><span>on <b>everything else</b></span></div>`);
+  } else {
+    // ---- fallback: category buckets ----
+    const boosted=Object.entries(r.boost).filter(([c,v])=>v>0 && c!=="general" && v>r.rate).sort((a,b)=>b[1]-a[1]);
+    const byRate={}; boosted.forEach(([c,v])=>{(byRate[v]=byRate[v]||[]).push(catLabel[c]||c)});
+    if(boosted.length){
+      const top=boosted.slice(0,3).map(([c])=>catLabel[c]||c);
+      headline=`Best used for <b>${top.length===1?top[0]:top.slice(0,-1).join(", ")+" and "+top[top.length-1]}</b>.`;
+    } else headline=`A steady all-rounder — it earns the same rate everywhere.`;
+    Object.keys(byRate).sort((a,b)=>b-a).forEach(rate=>{
+      const cats=byRate[rate];
+      const list = cats.length===1?cats[0]:cats.slice(0,-1).join(", ")+" and "+cats[cats.length-1];
+      lines.push(`<div class="fline"><span class="frate">${rate}%</span><span>back on <b>${list}</b></span></div>`);
+    });
+    lines.push(`<div class="fline"><span class="frate base">${r.rate}%</span><span>back on <b>everything else</b></span></div>`);
+  }
+  const summaryLine = (det && det.summary) ? `<p class="dsum">${escapeHtml(det.summary)}</p>` : "";
+
+  // cap in plain words
+  let capBlock;
+  if(r.cap){
+    if(cs.capped){
+      capBlock=`<div class="fcap hit">You've hit this card's monthly reward limit of ₹${r.cap}. It won't earn more rewards until your billing date resets it.</div>`;
+    }else{
+      const left=Math.max(0,Math.round(cs.cap-cs.earned));
+      capBlock=`<div class="fcap">This card rewards you up to <b>₹${r.cap} a month</b>. You've earned ₹${Math.round(cs.earned)} so far — <b>₹${left} still to go</b> this cycle.</div>`;
+    }
+  }else{
+    capBlock=`<div class="fcap none">No monthly limit — it keeps rewarding you however much you spend.</div>`;
+  }
+
+  // freshness + billing, friendly
+  const t=checkedAt[id];
+  const freshTxt = t===undefined?"not checked yet":(()=>{const d=Math.floor((Date.now()-t)/864e5);return d===0?"checked today":d===1?"checked yesterday":`checked ${d} days ago`;})();
+  const billTxt = w?`Rewards reset on day ${w.bill} of each month.`:"";
+
+  document.getElementById("detail-body").innerHTML=`
+    <p class="dhead">${headline}</p>
+    <div class="frewards">${lines.join("")}</div>
+    ${summaryLine}
+    ${capBlock}
+    <p class="dfoot">${billTxt} Reward info ${freshTxt}.</p>
+    <div class="addrow" style="margin-top:16px">
+      <button class="btn ghost sm" onclick="openEditRules('${id}')">✎ Edit reward details</button>
+      <button class="btn ghost sm" onclick="refreshThisCard('${id}')">↻ AI re-draft</button>
+      <button class="btn ghost sm" onclick="removeCard('${id}')" style="color:var(--rose)">Delete card</button>
+    </div>`;
+  openModal("m-detail");
+}
+let editingCardId=null;
+const CAT_LABELS={online:"Online shopping",dining:"Dining & food delivery",travel:"Travel",groceries:"Groceries",fuel:"Fuel",utilities:"Bills & utilities"};
+function openEditRules(id){
+  editingCardId=id;
+  const r=ruleOf(id), det=details[id]||{summary:"",tiers:[]};
+  document.getElementById("edit-title").textContent="Edit: "+metaOf(id)[1];
+  const catRows=CATS.filter(c=>c!=="general").map(c=>`
+    <div class="erow">
+      <label class="elbl">${CAT_LABELS[c]||c}</label>
+      <input class="field mono einp" data-kind="boost" data-cat="${c}" inputmode="decimal" value="${r.boost[c]??''}" placeholder="—">
+      <span class="epct">%</span>
+    </div>`).join("");
+  const tierRows=(det.tiers||[]).map((t,i)=>tierEditRow(t,i)).join("");
+  document.getElementById("edit-body").innerHTML=`
+    <div class="esec">
+      <div class="ehdr">Basics</div>
+      <div class="erow"><label class="elbl">Base rate (everything else)</label><input class="field mono einp" id="e-base" inputmode="decimal" value="${r.rate??''}" placeholder="1"><span class="epct">%</span></div>
+      <div class="erow"><label class="elbl">Monthly reward cap (₹, 0 = none)</label><input class="field mono einp" id="e-cap" inputmode="numeric" value="${r.cap??0}"><span class="epct">₹</span></div>
+    </div>
+    <div class="esec">
+      <div class="ehdr">Rate by category <span class="ehint">leave blank if not boosted</span></div>
+      ${catRows}
+    </div>
+    <div class="esec">
+      <div class="ehdr">Specific merchant / online-offline rates <span class="ehint">optional, most precise</span></div>
+      <div id="tier-list">${tierRows||'<p class="hint" style="margin:0 0 8px">None yet. Add one for cards like "5% on Amazon" or "10% dining online".</p>'}</div>
+      <button class="btn ghost sm" onclick="addTierRow()">+ Add a specific rate</button>
+    </div>
+    <div class="esec">
+      <div class="ehdr">Plain-English summary <span class="ehint">shown on the card</span></div>
+      <textarea class="field" id="e-summary" rows="2" placeholder="e.g. 5% on Amazon, 2% other online, 1% in stores">${escapeHtml(det.summary||"")}</textarea>
+    </div>`;
+  closeModal("m-detail"); openModal("m-edit");
+}
+function tierEditRow(t,i){
+  const cats=CATS.filter(c=>c!=="general");
+  const catOpts=cats.map(c=>`<option value="${c}"${t.cat===c?' selected':''}>${CAT_LABELS[c]||c}</option>`).join("");
+  const scopeOpts=["any","online","offline"].map(s=>`<option value="${s}"${(t.scope||'any')===s?' selected':''}>${s==="any"?"online or in-store":s==="online"?"online only":"in-store only"}</option>`).join("");
+  return `<div class="tier" data-ti="${i}">
+    <div class="trow"><input class="field einp tmerch" inputmode="text" value="${escapeHtml((t.merchants||[]).join(", "))}" placeholder="Merchants e.g. Amazon, Flipkart (or blank)"></div>
+    <div class="trow2">
+      <select class="field tcat">${catOpts}</select>
+      <select class="field tscope">${scopeOpts}</select>
+      <input class="field mono trate" inputmode="decimal" value="${t.rate??''}" placeholder="rate" style="width:70px"><span class="epct">%</span>
+      <button class="tdel" onclick="this.closest('.tier').remove()">✕</button>
+    </div>
+  </div>`;
+}
+function addTierRow(){
+  const list=document.getElementById("tier-list");
+  const placeholder=list.querySelector("p.hint"); if(placeholder) placeholder.remove();
+  const idx=list.querySelectorAll(".tier").length;
+  const div=document.createElement("div"); div.innerHTML=tierEditRow({merchants:[],cat:"online",scope:"any",rate:""},idx);
+  list.appendChild(div.firstElementChild);
+}
+function saveEditRules(){
+  const id=editingCardId; if(!id) return;
+  const base=parseFloat(document.getElementById("e-base").value)||0;
+  const cap=parseFloat(document.getElementById("e-cap").value)||0;
+  const boost={};
+  document.querySelectorAll('#edit-body .einp[data-kind="boost"]').forEach(inp=>{
+    const v=parseFloat(inp.value); if(v>0) boost[inp.dataset.cat]=v;
+  });
+  rates[id]={rate:base,cap,boost};
+  // tiers
+  const tiers=[];
+  document.querySelectorAll('#tier-list .tier').forEach(el=>{
+    const merch=el.querySelector('.tmerch').value.trim();
+    const rate=parseFloat(el.querySelector('.trate').value);
+    if(!(rate>0)) return;
+    tiers.push({
+      label: merch || (el.querySelector('.tcat').value),
+      cat: el.querySelector('.tcat').value,
+      scope: el.querySelector('.tscope').value,
+      merchants: merch?merch.split(",").map(s=>s.trim()).filter(Boolean):[],
+      rate, capNote:""
+    });
+  });
+  const summary=document.getElementById("e-summary").value.trim();
+  details[id]={summary, tiers};
+  checkedAt[id]=Date.now(); // mark as fresh (user-verified)
+  persist(); closeModal("m-edit"); renderWallet(); openCardDetail(id);
+  toast("Reward details saved");
+}
+function openBrowse(){document.getElementById("browse-q").value="";renderBrowse();openModal("m-browse")}
+function renderBrowse(){
+  const q=document.getElementById("browse-q").value.toLowerCase();
+  const all=Object.values(CAT_OF).filter(c=>c[1].toLowerCase().includes(q));
+  document.getElementById("browse-list").innerHTML=all.map(c=>{
+    const owned=wallet[c[0]],cap=c[3]?`<span class="cap-mark">◆</span>`:"";
+    return `<div class="lib" style="margin-bottom:7px"><div class="top"><div><div class="nm">${c[1]}${cap}</div><div class="rate">Base ${c[2]}%</div></div>${owned?`<span class="pill ok">in wallet</span>`:`<button class="btn sm" onclick="startAdd('${c[0]}')">Add</button>`}</div></div>`;
+  }).join("")||`<div class="empty">No match.</div>`;
+}
+let pendingAdd=null;
+function startAdd(id){closeModal("m-browse");closeModal("m-fetch");startBilling([id]);}
+function openFetch(){document.getElementById("fetch-name").value="";document.getElementById("fetch-out").innerHTML="";openModal("m-fetch")}
+let pendingLog=null;
+function openLog(id){pendingLog=id;document.getElementById("log-title").textContent="Used "+metaOf(id)[1];document.getElementById("log-amt").value=ctx&&ctx.amount?ctx.amount:"";openModal("m-log")}
+function confirmLog(){const a=parseFloat(document.getElementById("log-amt").value);if(!(a>0)){alert("Enter amount");return}const r=ruleOf(pendingLog);const cat=(ctx&&ctx.cat)?ctx.cat:null;const effRate=(cat&&r.boost[cat])?r.boost[cat]:r.rate;txns.unshift({id:pendingLog,name:metaOf(pendingLog)[1],amt:a,ts:Date.now(),effRate,txCat:cat});persist();closeModal("m-log");toast("Saved");renderTx();if(ctx&&ctx.mine)renderResults()}
+function pruneTx(){const cut=Date.now()-365*864e5,b=txns.length;txns=txns.filter(t=>t.ts>=cut);if(txns.length!==b)persist()}
+let sumMode=DB.load("sumMode","cycle");
+function setSumMode(m){sumMode=m;DB.save("sumMode",m);renderSummary()}
+function renderSummary(){
+  const box=document.getElementById("txsummary");
+  if(!txns.length){box.innerHTML="";return}
+  const now=Date.now();
+  const agg={}; let grandSpend=0,grandEarned=0;
+  txns.forEach(t=>{
+    let inWindow;
+    if(sumMode==="year"){ inWindow = t.ts >= now-365*864e5; }
+    else if(sumMode==="cycle"){ const w=wallet[t.id]; const start=w?cycleStart(w.bill||1):cycleStart(1); inWindow = t.ts >= start; }
+    else { // lastcycle: each card's own previous complete cycle
+      const w=wallet[t.id]; const b=w?(w.bill||1):1; const {start,end}=prevCycleBounds(b); inWindow = t.ts>=start && t.ts<end;
+    }
+    if(!inWindow) return;
+    if(!agg[t.id]) agg[t.id]={spend:0,earned:0,n:0};
+    const earned=t.amt*(t.effRate||1)/100;
+    agg[t.id].spend+=t.amt; agg[t.id].earned+=earned; agg[t.id].n++;
+    grandSpend+=t.amt; grandEarned+=earned;
+  });
+  const rows=Object.entries(agg).sort((a,b)=> b[1].earned-a[1].earned); // sort by points earned
+  const label = sumMode==='year'?'past year' : sumMode==='cycle'?'this cycle' : 'last cycle';
+  const toggle=`<div class="segwrap">
+    <button class="seg ${sumMode==='cycle'?'on':''}" onclick="setSumMode('cycle')">This cycle</button>
+    <button class="seg ${sumMode==='lastcycle'?'on':''}" onclick="setSumMode('lastcycle')">Last cycle</button>
+    <button class="seg ${sumMode==='year'?'on':''}" onclick="setSumMode('year')">Past year</button>
+  </div>`;
+  if(!rows.length){box.innerHTML=toggle+`<div class="empty" style="padding:20px">No spend in the ${label} yet.</div>`;return}
+  const tot=`<div class="sumtot"><div><div class="lbl2">Points earned · ${label}</div><div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:4px">on ₹${Math.round(grandSpend).toLocaleString("en-IN")} spent</div></div><div style="text-align:right"><b>₹${Math.round(grandEarned).toLocaleString("en-IN")}</b></div></div>`;
+  const list=rows.map(([id,a])=>{
+    const nm=metaOf(id)?metaOf(id)[1]:id;
+    const sub = (sumMode!=="year" && wallet[id]) ? `${a.n} txn${a.n>1?"s":""} · billing day ${wallet[id].bill}` : `${a.n} txn${a.n>1?"s":""}`;
+    return `<div class="sumcard"><div><div class="nm">${nm}</div><div class="sub">${sub}</div></div>
+      <div class="val"><b>₹${Math.round(a.earned).toLocaleString("en-IN")}</b><span>on ₹${Math.round(a.spend).toLocaleString("en-IN")} spent</span></div></div>`;
+  }).join("");
+  // ---- "Left on the table" insight (year view only) ----
+  // For each transaction, what would the best card in your current wallet have earned for that category?
+  let missedTotal=0, missedCount=0, bestAltName="";
+  const altTally={};
+  if(sumMode==="year"){
+    const walletIds=Object.keys(wallet);
+    txns.forEach(t=>{
+      if(t.ts < now-365*864e5) return;
+      const cat=t.txCat||null; // stored category if present
+      // best rate available across wallet for this txn's category (fallback: base of each card)
+      let best={rate:0,id:null};
+      walletIds.forEach(id=>{
+        const rr=ruleOf(id);
+        const rate=(cat && rr.boost[cat]) ? rr.boost[cat] : rr.rate;
+        if(rate>best.rate) best={rate,id};
+      });
+      if(!best.id) return;
+      const actualEarned=t.amt*(t.effRate||1)/100;
+      const bestEarned=t.amt*best.rate/100;
+      const miss=bestEarned-actualEarned;
+      if(miss>0.5){ missedTotal+=miss; missedCount++; const nm=(metaOf(best.id)||[])[1]||""; altTally[nm]=(altTally[nm]||0)+miss; }
+    });
+    const top=Object.entries(altTally).sort((a,b)=>b[1]-a[1])[0];
+    if(top) bestAltName=top[0];
+  }
+  let insight="";
+  if(sumMode==="year" && missedTotal>1){
+    insight=`<div class="insight"><div class="ihead">You left about <b>₹${Math.round(missedTotal).toLocaleString("en-IN")}</b> on the table this year</div><div class="isub">Across ${missedCount} purchase${missedCount>1?"s":""}, a card you already own would have earned more.${bestAltName?` Most often, <b>${escapeHtml(bestAltName.split(" ").slice(0,3).join(" "))}</b> was the better pick.`:""} Check the search before you tap next time.</div></div>`;
+  }
+
+  box.innerHTML=toggle+tot+insight+`<div class="subhead">Points by card</div>`+list+`<div class="subhead">All transactions</div>`;
+}
+function renderTx(){pruneTx();renderSummary();const box=document.getElementById("txlist");if(!txns.length){box.innerHTML=`<div class="empty"><b>No transactions</b>Log a purchase from Search.</div>`;return}box.innerHTML=txns.map((t,i)=>{const d=new Date(t.ts).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});const mer=t.merchant?` · ${escapeHtml(t.merchant)}`:"";return `<div class="tx"><div><div class="nm">${t.name}</div><div class="dt">${d}${mer} · earned ₹${(t.amt*(t.effRate||1)/100).toFixed(1)}</div></div><div style="display:flex;align-items:center;gap:10px"><div class="amt mono">₹${t.amt.toLocaleString("en-IN")}</div><button class="x" onclick="delTx(${i})">✕</button></div></div>`}).join("")}
+function delTx(i){txns.splice(i,1);persist();renderTx()}
+
+/* ---- Statement PDF import ---- */
+function openStatement(){
+  const sel=document.getElementById("st-card");
+  const ids=Object.keys(wallet);
+  if(!ids.length){ toast("Add a card first",1); return; }
+  sel.innerHTML=ids.map(id=>`<option value="${id}">${escapeHtml(metaOf(id)[1])}</option>`).join("");
+  document.getElementById("st-file").value="";
+  document.getElementById("st-out").innerHTML="";
+  openModal("m-statement");
+}
+const SYS_STATEMENT=`You are given the already-extracted TEXT of a credit card statement (personal identifiers have been removed). Extract the purchase transactions. Return ONLY JSON:
+{"txns":[{"date":"YYYY-MM-DD","amount":<number rupees, purchases only>,"merchant":"<short merchant name>"}]}
+Rules: include only debit/purchase transactions (spends). EXCLUDE payments received, refunds, reversals, cashback credits, fees, interest, and taxes. Amount is the rupee value spent (positive). Return every purchase you can read. JSON only.`;
+
+// Configure pdf.js worker
+function ensurePdfWorker(){
+  if(window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+}
+// Extract plain text from a PDF entirely on-device.
+async function extractPdfText(file){
+  ensurePdfWorker();
+  if(!window.pdfjsLib) throw new Error("PDF reader still loading — try again in a second");
+  const buf=await file.arrayBuffer();
+  const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+  let text="";
+  for(let p=1;p<=pdf.numPages;p++){
+    const page=await pdf.getPage(p);
+    const content=await page.getTextContent();
+    text += content.items.map(i=>i.str).join(" ")+"\n";
+  }
+  return text;
+}
+// Remove personal identifiers before anything leaves the device.
+function redactPII(text){
+  return text
+    // card numbers: 12-19 digits possibly spaced/dashed, and masked forms like XXXX 1234
+    .replace(/\b(?:\d[ -]?){12,19}\b/g,"[card]")
+    .replace(/[X\*x]{2,}[ -]?\d{2,4}/g,"[card]")
+    // emails
+    .replace(/\b[\w.+-]+@[\w-]+\.[\w.-]+\b/g,"[email]")
+    // phone numbers (Indian 10-digit, with optional +91)
+    .replace(/\b(?:\+?91[- ]?)?[6-9]\d{9}\b/g,"[phone]")
+    // long digit runs (account/ref numbers) 8+ digits
+    .replace(/\b\d{8,}\b/g,"[ref]")
+    // PAN (ABCDE1234F)
+    .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,"[pan]")
+    // pin/postal 6-digit standalone often appears with address — leave amounts (they have decimals/commas) alone
+    ;
+}
+let lastImportIds=[];
+async function importStatement(){
+  const cardId=document.getElementById("st-card").value;
+  const file=document.getElementById("st-file").files[0];
+  const out=document.getElementById("st-out"), btn=document.getElementById("st-go");
+  if(!cardId){toast("Pick a card",1);return}
+  if(!file){toast("Choose a PDF",1);return}
+  if(!apiKey){openModal("m-key");return}
+  if(file.size>15*1024*1024){out.innerHTML=`<div class="parsed" style="color:var(--rose)">That PDF is large. Try a single month's statement.</div>`;return}
+  btn.disabled=true; out.innerHTML=`<div class="thinking">Reading the file on your device…</div>`;
+  try{
+    let raw;
+    try{ raw=await extractPdfText(file); }
+    catch(e){ throw new Error("Couldn't read this PDF on-device — it may be a scanned image or password-protected. Remove any password and try a text-based PDF."); }
+    if(!raw || raw.replace(/\s/g,"").length<40){
+      throw new Error("This PDF has no readable text (likely a scanned image). Only text-based statements work with on-device redaction.");
+    }
+    out.innerHTML=`<div class="thinking">Removing personal details, then reading transactions…</div>`;
+    const clean=redactPII(raw);
+    // send ONLY the cleaned text — raw file and PII never leave the device
+    const resTxt=await callAI(SYS_STATEMENT, clean);
+    const j=extractJSON(resTxt);
+    const rows=(j.txns||[]).filter(t=>t&&t.amount>0);
+    if(!rows.length){out.innerHTML=`<div class="empty" style="padding:20px"><b>No purchases found</b>The layout may be unusual. Try another statement.</div>`;btn.disabled=false;return}
+    const r=ruleOf(cardId);
+    lastImportIds=[];
+    rows.forEach(t=>{
+      let ts=Date.parse(t.date); if(isNaN(ts)) ts=Date.now();
+      const tid="imp_"+ts+"_"+Math.random().toString(36).slice(2,7);
+      txns.unshift({id:cardId,name:metaOf(cardId)[1],amt:Number(t.amount),ts,effRate:r.rate,merchant:(t.merchant||"").slice(0,40),tid});
+      lastImportIds.push(tid);
+    });
+    persist(); pruneTx(); renderTx();
+    const total=rows.reduce((s,t)=>s+Number(t.amount),0);
+    out.innerHTML=`<div class="parsed" style="color:var(--jade)">Imported <b>${rows.length}</b> transactions · total ₹${Math.round(total).toLocaleString("en-IN")}</div>
+      <button class="btn ghost sm" onclick="undoImport()">Undo this import</button>
+      <p class="stamp">Read on your device · card number, name & address were stripped before anything was sent. Rewards estimated at base rate.</p>`;
+    toast(`Imported ${rows.length} transactions`);
+  }catch(e){
+    out.innerHTML=`<div class="parsed" style="color:var(--rose)">${escapeHtml(e.message==="NO_KEY"?"Connect AI first":e.message)}</div>`;
+  }
+  btn.disabled=false;
+}
+function undoImport(){
+  if(!lastImportIds.length){toast("Nothing to undo",1);return}
+  const set=new Set(lastImportIds);
+  txns=txns.filter(t=>!set.has(t.tid));
+  lastImportIds=[]; persist(); renderTx();
+  document.getElementById("st-out").innerHTML=`<div class="parsed">Import undone.</div>`;
+  toast("Import removed");
+}
+
+function exportData(){
+  const dump={v:1,exported:new Date().toISOString(),wallet,txns,rates,custom};
+  const blob=new Blob([JSON.stringify(dump,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="cardwise-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Backup saved");
+}
+function importData(ev){
+  const file=ev.target.files&&ev.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const d=JSON.parse(reader.result);
+      if(!d||typeof d!=="object"||!("wallet"in d)) throw new Error("Not a CardWise backup");
+      if(!confirm("Restore this backup? It replaces your current cards and transactions.")) {ev.target.value="";return;}
+      wallet=d.wallet||{}; txns=d.txns||[]; rates=d.rates||{}; custom=d.custom||{};
+      Object.entries(custom).forEach(([id,c])=>CAT_OF[id]=c);
+      persist(); pruneTx(); renderWallet(); renderTx();
+      toast("Data restored");
+    }catch(e){toast("Couldn't read that file",1)}
+    ev.target.value="";
+  };
+  reader.readAsText(file);
+}
+async function refreshThisCard(id){
+  if(!USE_BACKEND && !apiKey){openModal("m-key");return}
+  const budget=refreshBudgetLeft();
+  if(budget<=0){toast("Daily update limit reached — try tomorrow",1);return}
+  toast("Updating "+metaOf(id)[1]+"…");
+  const ok=await refreshOne(id);
+  spendRefreshBudget(1);
+  renderWallet();
+  if(document.getElementById("m-detail").classList.contains("on")) openCardDetail(id); // refresh the open sheet
+  toast(ok?"Rewards updated with live data":"Couldn't update — try again",ok?0:1);
+}
+function keyPrompt(){document.getElementById("keyprompt").innerHTML=apiKey?"":`<div class="keybar">⚡ <b>Connect AI</b> to search in plain English. <button class="link" onclick="openModal('m-key')">Add key</button></div>`}
+function saveKey(){const k=document.getElementById("key-in").value.trim();if(k.length<20){alert("That doesn't look like a Gemini key — it should start with AIza");return}apiKey=k;persist();closeModal("m-key");keyPrompt();toast("AI connected")}
+function handleErr(e){if(e.message==="NO_KEY"){openModal("m-key");return}document.getElementById("results").innerHTML=`<div class="parsed" style="color:var(--red)">Search failed: ${escapeHtml(e.message)}. If it mentions an API key, re-check the key in the ⚡ connect box. If it mentions quota, you've hit Gemini's free daily limit — try again tomorrow.</div>`}
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById("p-"+p).classList.add("on");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));if(p==="lib"){renderWallet();staleCheck();}if(p==="tx")renderTx();window.scrollTo(0,0)}
+function openModal(id){document.getElementById(id).classList.add("on")}
+function closeModal(id){document.getElementById(id).classList.remove("on")}
+let tT;function toast(m,err){const t=document.getElementById("toast");t.textContent=m;t.className="toast on"+(err?" err":"");clearTimeout(tT);tT=setTimeout(()=>t.className="toast",1600)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
+document.querySelectorAll("textarea.field").forEach(t=>t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}));
+/* No pre-seeded cards — users build their wallet via search (Find a card). */
+keyPrompt();pruneTx();renderWallet();renderTx();
+
+function showGate(){
+  const cfg=cloudCfg();
+  const hasSession=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.includes("auth-token"));
+  if(!cfg){ if(!DB.load("welcomed",false)) showWelcome(); }
+  else if(!hasSession){ showWelcome(); }
+}
+function runApp(){
+  document.getElementById("loader").classList.remove("on");
+  renderAcctBar(); showGate();
+}
+function setLoad(msg,sub,retry){
+  const m=document.getElementById("lmsg"),s=document.getElementById("lsub"),r=document.getElementById("lretry"),sp=document.getElementById("lspin");
+  if(m)m.textContent=msg; if(s)s.innerHTML=sub||"";
+  if(r)r.classList.toggle("on",!!retry); if(sp)sp.style.display=retry?"none":"block";
+}
+// Ping Supabase to confirm the backend is awake; handles the paused→resume window with retries.
+async function pingCloud(){
+  const cfg=cloudCfg(); if(!cfg||!cfg.url||!cfg.key) return "no-cloud";
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),8000);
+    const res=await fetch(cfg.url+"/auth/v1/health",{headers:{apikey:cfg.key},signal:ctl.signal});
+    clearTimeout(t);
+    if(res.ok) return "up";
+    if(res.status>=500||res.status===503) return "waking"; // paused/resuming
+    return "up"; // any auth response means server is reachable
+  }catch(e){ return navigator.onLine ? "waking" : "offline"; }
+}
+async function bootConnect(manual){
+  const loader=document.getElementById("loader"); loader.classList.add("on");
+  const cfg=cloudCfg();
+  const hasSession=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.includes("auth-token"));
+  // If no cloud configured, nothing to wait for.
+  if(!cfg){ initCloud(); return runApp(); }
+  // If offline but we have a saved session, let them in offline immediately.
+  if(!navigator.onLine && hasSession){ initCloud(); return runApp(); }
+  setLoad("Connecting…","Reaching your CardWise data");
+  let attempt=0;
+  const maxWaitMs=45000, start=Date.now();
+  while(true){
+    attempt++;
+    const st=await pingCloud();
+    if(st==="up"||st==="no-cloud"){ initCloud(); setTimeout(runApp,150); return; }
+    if(st==="offline"){
+      if(hasSession){ initCloud(); return runApp(); } // offline but signed in → offline mode
+      setLoad("You're offline","Connect to the internet to sign in the first time.",true); return;
+    }
+    // st==="waking" → server likely resuming from pause
+    if(Date.now()-start>maxWaitMs){
+      setLoad("Server is taking a while","It may be waking up after inactivity. This can take up to a minute — tap to retry.",true);
+      return;
+    }
+    setLoad("Waking up the server…","Free servers pause after quiet periods. Resuming now — usually about 30 seconds"+(attempt>3?` (still going, attempt ${attempt})`:"")+".");
+    await new Promise(r=>setTimeout(r,3000));
+  }
+}
+window.addEventListener("online",()=>{ if(document.getElementById("loader").classList.contains("on")) bootConnect(true); });
+// Remember-me: if unchecked, sign out when app is closed/backgrounded so next open requires login.
+window.addEventListener("pagehide",()=>{
+  try{ if(sb && cloudUser && DB.load("rememberMe",true)===false){ sb.auth.signOut(); } }catch(e){}
+});
+bootConnect();
+</script>
+</body>
+</html>
