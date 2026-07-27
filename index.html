@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CardWise">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEEFF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FBFAF8'/%3E%3Crect x='34' y='58' width='112' height='74' rx='12' fill='%234F46E5'/%3E%3Crect x='34' y='74' width='112' height='13' fill='%231a1400'/%3E%3Crect x='48' y='104' width='34' height='9' rx='4' fill='%231a1400'/%3E%3Ccircle cx='128' cy='112' r='9' fill='%230E9F6E'/%3E%3C/svg%3E">
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22CardWise%22%2C%22short_name%22%3A%22CardWise%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBFAF8%22%2C%22theme_color%22%3A%22%23FBFAF8%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520180%2520180%2527%253E%253Crect%2520width%253D%2527180%2527%2520height%253D%2527180%2527%2520rx%253D%252740%2527%2520fill%253D%2527%25230B1120%2527%252F%253E%253Crect%2520x%253D%252734%2527%2520y%253D%252758%2527%2520width%253D%2527112%2527%2520height%253D%252774%2527%2520rx%253D%252712%2527%2520fill%253D%2527%2523E9B949%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 <title>CardWise</title>
@@ -19,47 +19,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* ---- LIGHT (default): warm ivory + jewel tones ---- */
-    --paper:#F7F5F0; --paper2:#FFFDF9; --card:#FFFFFF; --ink:#1A1626; --sub:#5E5A6E; --faint:#9C97AC;
-    --line:#EAE6DE; --line2:#E0DBD1;
-    /* jewels */
-    --indigo:#4F46E5; --indigo-soft:#ECEBFB; --indigo-ink:#3730A3;   /* Let's Shop / sapphire */
-    --amethyst:#7C3AED; --amethyst-soft:#F1EBFE; --amethyst-ink:#5B21B6; /* Cards */
-    --emerald:#059669; --emerald-soft:#E4F5EE; --emerald-ink:#065F46;  /* money / Transactions */
-    --ruby:#E11D48; --ruby-soft:#FCE8EC;                                /* caps / delete */
-    --gold:#D4A72C; --gold-soft:#FBF3DC;                                /* winning card prize */
-    --amber:#B45309;
-    /* semantic */
+    /* ---- DEFAULT = DARK GREYISH-SILVER (eye-comfort: soft charcoal, no pure black/white) ---- */
+    --paper:#17181B; --paper2:#1E2024; --card:#232529; --ink:#DDE0E4; --sub:#9FA3AB; --faint:#6C7077;
+    --line:#2E3136; --line2:#3A3E44;
+    /* muted metallic accents on silver */
+    --indigo:#9AA6C4; --indigo-soft:#242833; --indigo-ink:#C3CBE0;   /* Let's Shop */
+    --amethyst:#B0A8C8; --amethyst-soft:#262530; --amethyst-ink:#D2CCE2; /* Cards */
+    /* meaning cues kept, softened so they don't glare on dark */
+    --emerald:#4FBF97; --emerald-soft:#16271F; --emerald-ink:#8FE0C0;  /* money */
+    --ruby:#E86A80; --ruby-soft:#2B1A1E;                                /* caps / delete */
+    --gold:#D8B968; --gold-soft:#2A2417;                                /* winner */
+    --amber:#D6A94E;
     --jade:var(--emerald); --rose:var(--ruby);
     --r:14px; --r-lg:20px;
-    /* legacy aliases used by some JS inline styles */
     --green:var(--emerald); --red:var(--ruby); --blue:var(--indigo);
     --dim:var(--faint); --bg:var(--paper); --panel:var(--card); --panel2:var(--paper2);
-    --shadow:0 1px 2px rgba(26,22,38,.05), 0 10px 30px rgba(26,22,38,.07);
-    --glow:0 0 0 1px rgba(212,167,44,.5), 0 10px 34px rgba(212,167,44,.22);
-    --grad-win:linear-gradient(135deg,#FFFDF9,#FBF3DC);
-    --grad-tot:linear-gradient(135deg,#1A1626,#3A2E5E);
-    --nav-bg:rgba(247,245,240,.82);
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
+    --glow:0 0 0 1px rgba(216,185,104,.4), 0 10px 32px rgba(216,185,104,.16);
+    --grad-win:linear-gradient(135deg,#26251C,#2E2A1B);
+    --grad-tot:linear-gradient(135deg,#232529,#31353C);
+    --nav-bg:rgba(23,24,27,.82);
     --font-d:"Space Grotesk",-apple-system,sans-serif;
     --font-b:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   }
-  @media (prefers-color-scheme: dark){
+  @media (prefers-color-scheme: light){
     :root{
-      /* ---- DARK: warm near-black ink + luminous jewels ---- */
-      --paper:#131019; --paper2:#1B1726; --card:#1F1A2C; --ink:#F3F0FA; --sub:#A7A1BB; --faint:#6E6884;
-      --line:#2C2640; --line2:#372F4E;
-      --indigo:#8B82F5; --indigo-soft:#241F45; --indigo-ink:#C7C2FA;
-      --amethyst:#A780FF; --amethyst-soft:#291B47; --amethyst-ink:#D6C4FF;
-      --emerald:#34D9A0; --emerald-soft:#123028; --emerald-ink:#7FEBC5;
-      --ruby:#FF5C7A; --ruby-soft:#3A1420;
-      --gold:#F0C64B; --gold-soft:#332913;
-      --amber:#F0B34B;
-      --jade:var(--emerald); --rose:var(--ruby);
-      --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.45);
-      --glow:0 0 0 1px rgba(240,198,75,.45), 0 12px 40px rgba(240,198,75,.2);
-      --grad-win:linear-gradient(135deg,#241d16,#2e2413);
-      --grad-tot:linear-gradient(135deg,#2A2140,#3E2E66);
-      --nav-bg:rgba(19,16,25,.82);
+      /* ---- DAYTIME LIGHT: soft warm-grey paper, same muted accents ---- */
+      --paper:#EEEFF1; --paper2:#F7F8F9; --card:#FFFFFF; --ink:#25282C; --sub:#5A5F66; --faint:#9297A0;
+      --line:#E1E3E6; --line2:#D4D7DB;
+      --indigo:#5B67A8; --indigo-soft:#EBEDF4; --indigo-ink:#3C4677;
+      --amethyst:#6E6690; --amethyst-soft:#EEEDF5; --amethyst-ink:#4A4468;
+      --emerald:#0E9F73; --emerald-soft:#E3F4EC; --emerald-ink:#0A6B4E;
+      --ruby:#D63A57; --ruby-soft:#FBE7EB;
+      --gold:#B08D2E; --gold-soft:#F6EFD9;
+      --amber:#9A6E1E;
+      --shadow:0 1px 2px rgba(30,32,36,.05), 0 10px 28px rgba(30,32,36,.08);
+      --glow:0 0 0 1px rgba(176,141,46,.4), 0 10px 30px rgba(176,141,46,.18);
+      --grad-win:linear-gradient(135deg,#FFFFFF,#F6EFD9);
+      --grad-tot:linear-gradient(135deg,#25282C,#3C4149);
+      --nav-bg:rgba(238,239,241,.85);
     }
   }
   :root{
@@ -253,6 +251,9 @@
   .tier .trate{margin:0;padding:8px}
   .tier .tdel{background:none;border:none;color:var(--rose);font-size:15px;cursor:pointer;padding:4px}
   #edit-body textarea.field{margin:0;resize:vertical}
+  .calcrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .calcrow input{margin:0;padding:9px 10px}
+  .calcrow .calcx{font-size:12px;color:var(--sub)}
   input[type=checkbox]{accent-color:var(--indigo)}
   .taphint{font-size:11px;color:var(--faint);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
   .dhead{font-size:16px;line-height:1.5;margin:0 0 16px;color:var(--ink)}
@@ -269,6 +270,7 @@
   .fcap.hit{background:var(--ruby-soft);color:var(--ruby)}
   .dfoot{font-size:12px;color:var(--faint);line-height:1.5;margin:0}
   .dsum{font-size:13px;line-height:1.55;color:var(--sub);background:var(--amethyst-soft);border-radius:12px;padding:11px 14px;margin:0 0 14px}
+  .dflag{font-size:12px;line-height:1.5;color:var(--amber);background:var(--gold-soft);border:1px solid var(--gold);border-radius:11px;padding:10px 12px;margin:0 0 14px}
   .insight{background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:16px}
   .insight .ihead{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:5px}
   .insight .ihead b{color:var(--amber)}
@@ -391,7 +393,7 @@
     <button class="askbtn" id="fetch-btn" onclick="fetchCard()">Search</button>
   </div>
   <div id="fetch-out" style="margin-top:14px"></div>
-  <button class="btn ghost" style="margin-top:10px" onclick="closeModal('m-fetch')">Done</button>
+  <button class="btn ghost" id="fetch-close" style="margin-top:10px" onclick="closeModal('m-fetch')">Close</button>
 </div></div>
 
 <div class="modal" id="m-statement"><div class="sheet">
@@ -442,7 +444,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const CATS=["online","dining","travel","groceries","fuel","utilities","general"];
+const CATS=["online","apparel","departmental","dining","travel","groceries","fuel","utilities","general"];
 const CATALOG=[
  ["epay_amex","EazyDiner / EPay Amex",1.0,0,{dining:5}],
  ["indusind","IndusInd (Legend/Pinnacle)",1.0,0,{travel:2,dining:2}],
@@ -481,7 +483,6 @@ const DB={load(k,d){try{return JSON.parse(localStorage.getItem("cw_"+k))??d}catc
    Leave blank ("") to keep the per-user key flow (for testing).
    ═══════════════════════════════════════════════════════════════ */
 const BAKED_GEMINI="AQ.Ab8RN6KzC5iDO2M2A7sJIQI2JtmpOf4ewBrJO1mMeFlmAwN23w";
-
 /* ═══════════════════════════════════════════════════════════════
    LIVE CARD BACKEND (Netlify function + Tavily + Groq + cache).
    Leave as-is if you deployed the function alongside this app on the
@@ -551,7 +552,7 @@ function persist(){DB.save("wallet",wallet);DB.save("txns",txns);DB.save("rates"
    ═══════════════════════════════════════════════════════════════ */
 const BAKED_SUPABASE={
   url:"https://kucgluzgytvakwczpfhn.supabase.co",
-key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc"
+  key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1Y2dsdXpneXR2YWt3Y3pwZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwMDI3NjUsImV4cCI6MjEwMDU3ODc2NX0.FQlLc4DLdQOS9E48--KzkfkeeBO0K4yGyI7lKRyrAsc"
 };
 let sb=null, cloudUser=null, pushTimer=null, cloudReady=false;
 function cloudCfg(){
@@ -730,7 +731,7 @@ async function sendMagic(){
 async function cloudSignOut(){if(!confirm("Log out on this device? Local data stays; cloud sync pauses until you sign in again."))return;try{await sb.auth.signOut()}catch(e){}cloudUser=null;closeModal("m-cloud");renderCloud();updateCloudBtn();toast("Logged out");showWelcome();}
 
 function metaOf(id){return CAT_OF[id]}
-function ruleOf(id){const b=metaOf(id),o=rates[id]||{};return{rate:o.rate??b[2],cap:o.cap??b[3],boost:o.boost??b[4]}}
+function ruleOf(id){const b=metaOf(id),o=rates[id]||{};return{rate:o.rate??b[2],cap:o.cap??b[3],boost:o.boost??b[4],ptval:o.ptval}}
 function cycleStart(bd){const n=new Date(),d=n.getDate();let y=n.getFullYear(),m=n.getMonth();if(d<bd){m--;if(m<0){m=11;y--}}const day=Math.min(bd,new Date(y,m+1,0).getDate());return new Date(y,m,day).getTime()}
 // Previous complete billing cycle: [start, end) ending at this cycle's start.
 function prevCycleBounds(bd){
@@ -805,10 +806,11 @@ function walletBrief(){return Object.keys(wallet).map(id=>{
   return `${id} | ${metaOf(id)[1]} | base ${r.rate}% | boosts ${JSON.stringify(r.boost)}${tierStr} | ${capStr}`;
 }).join("\n")}
 const SYS_SEARCH=`You are CardWise, an Indian credit-card rewards optimizer. The user types a purchase in plain English. Return ONLY JSON:
-{"cat":"online|dining|travel|groceries|fuel|utilities|general","amount":<number rupees or 0>,"site":"<merchant or 'offline'>","online":<true if the purchase is online/app-based, false if in a physical store>,
+{"cat":"online|apparel|departmental|dining|travel|groceries|fuel|utilities|general","amount":<number rupees or 0>,"site":"<merchant or 'offline'>","online":<true if the purchase is online/app-based, false if in a physical store>,
 "mine":[{"id":"<id from wallet list>","reward":<rupee points value>,"note":"<short why, mention the rate used and any cap effect>"} up to 5, best first, EXCLUDE cards marked CAP_REACHED, rank by rupee reward],
 "market":[{"name":"<card name>","reward":<rupee value>,"note":"<short>"} up to 5 best Indian-market cards for THIS purchase]}
 Rate selection: for each wallet card, if it has 'tiers', pick the MOST SPECIFIC matching tier — a tier naming this exact merchant beats a general online/offline tier, which beats the category 'boosts', which beats base. Match tier scope (online vs offline) to whether this purchase is online. Otherwise use 'boosts'; else base.
+Category hints: "apparel" = clothing/fashion/footwear (Myntra, Ajio, Zara, H&M, Lifestyle, apparel stores); "departmental" = department/retail chains & hypermarkets (Shoppers Stop, Pantaloons, Big Bazaar, Reliance Trends/Smart, D-Mart). Classify the purchase into the single best category.
 CAP-AWARE REWARD (important, this affects ranking): a card only earns its boosted rate up to 'reward_left_this_cycle'. If the boosted reward for this purchase would EXCEED that remaining headroom, compute reward = remaining_headroom + (leftover spend × base rate)/100 — i.e. only part of the purchase gets the boost and the rest earns base. This lowers that card's reward, so a different card with full headroom may rank higher. When a card is limited by its cap, say so briefly in its note (e.g. "cap nearly full — only ₹X at boosted rate"). Prefer cards that give the full boosted reward without hitting their cap. Compute realistically. No text outside JSON.`;
 
 async function ask(){
@@ -886,12 +888,12 @@ async function followUp(){
   }catch(e){document.getElementById("th").outerHTML=`<div class="msg a">Couldn't apply that — ${escapeHtml(e.message)}</div>`}
 }
 const SYS_FETCH=`You are a knowledgeable directory of Indian credit cards. Given a query (a bank name, card name, or keyword), return ALL cards from your knowledge that reasonably match, with their typical reward structures. Return ONLY JSON:
-{"cards":[{"name":"<official card name>","base":<base reward percent number>,"cap":<monthly reward rupee cap, 0 if none>,"boost":{"online":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},"tiers":[{"label":"<short label>","cat":"online|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant if specific>"],"rate":<percent>,"capNote":"<short if tier-specific cap>"}],"summary":"<one plain sentence, max 25 words>"}]}
+{"cards":[{"name":"<official card name>","base":<base reward percent number>,"cap":<monthly reward rupee cap, 0 if none>,"boost":{"online":<%>,"apparel":<%>,"departmental":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},"tiers":[{"label":"<short label>","cat":"online|apparel|departmental|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant if specific>"],"rate":<percent>,"capNote":"<short if tier-specific cap>"}],"summary":"<one plain sentence, max 25 words>"}]}
 Return up to 8 of the most relevant, popular cards. 'boost' is the simplified per-category best rate (used for ranking). 'tiers' is the detailed breakdown: split online vs offline where they differ and NAME accelerated merchants (Amazon, Flipkart, Swiggy, etc.) where the card gives them a special rate; max ~6 tiers. Realistic current values. JSON only.`;
 const SYS_FETCH_ONE=`Give one Indian credit card's typical reward structure from your knowledge. Return ONLY JSON:
 {"name":"<official name>","base":<base reward percent for normal spends>,"cap":<overall monthly reward rupee cap, 0 if none>,
-"boost":{"online":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},
-"tiers":[{"label":"<short human label e.g. 'Amazon & Amazon Pay'>","cat":"online|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant/app if specific, else empty>"],"rate":<percent>,"capNote":"<short note if this tier has its own cap, else empty>"}],
+"boost":{"online":<%>,"apparel":<%>,"departmental":<%>,"dining":<%>,"travel":<%>,"groceries":<%>,"fuel":<%>,"utilities":<%>},
+"tiers":[{"label":"<short human label e.g. 'Amazon & Amazon Pay'>","cat":"online|apparel|departmental|dining|travel|groceries|fuel|utilities|general","scope":"online|offline|any","merchants":["<named merchant/app if specific, else empty>"],"rate":<percent>,"capNote":"<short note if this tier has its own cap, else empty>"}],
 "summary":"<one plain-English sentence, max 25 words, describing the standout rewards>"}
 Rules: 'boost' is the simplified per-category best rate (keep it, used for ranking fallback). 'tiers' is the DETAILED breakdown: split online vs offline where they differ, and NAME specific accelerated merchants/apps (Amazon, Flipkart, Myntra, Swiggy, Zomato, etc.) when the card gives them a special rate. Keep tiers to the ones that actually matter for decisions (max ~6). Realistic current values. JSON only.`;
 let fetchResults={};
@@ -907,6 +909,7 @@ async function fetchCard(){
     const cards=(j.cards||[]).filter(c=>c&&c.name);
     if(!cards.length){out.innerHTML=`<div class="empty" style="padding:24px"><b>No matches</b>Try a bank name like "axis" or a full card name.</div>`;btn.disabled=false;return}
     fetchResults={}; fetchSelected={};
+    const cb=document.getElementById("fetch-close"); if(cb) cb.style.display="";
     const rows=cards.map((c,i)=>{
       const id="cf_"+(c.name||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,28);
       fetchResults[id]=[id,c.name,c.base||1,c.cap||0,c.boost||{}];
@@ -941,6 +944,8 @@ function toggleFetchSelect(id){
   pbox.innerHTML = chosen.length
     ? `<button class="btn" style="margin-top:6px" onclick="startBilling(Object.keys(fetchSelected).filter(k=>fetchSelected[k]))">Proceed with ${chosen.length} card${chosen.length>1?"s":""} →</button>`
     : "";
+  const closeBtn=document.getElementById("fetch-close");
+  if(closeBtn) closeBtn.style.display = chosen.length ? "none" : "";
 }
 let billingIds=[];
 function startBilling(ids){
@@ -1009,9 +1014,17 @@ async function refreshOne(id){
       if(!apiKey)return false;
       const res=await callAI(SYS_FETCH_ONE,`Look up: ${metaOf(id)[1]}`,false);
       j=extractJSON(res);
+      // sanity-cap any absurd values from the memory-based fallback
+      const capPct=v=>(typeof v==="number"&&v>20)?20:v;
+      if(typeof j.base==="number") j.base=capPct(j.base);
+      if(j.boost) Object.keys(j.boost).forEach(k=>{ if(j.boost[k]>20) j.boost[k]=20; });
+      if(Array.isArray(j.tiers)) j.tiers.forEach(t=>{ if(t.rate>20) t.rate=20; });
     }
     rates[id]={rate:j.base??ruleOf(id).rate,cap:j.cap??ruleOf(id).cap,boost:j.boost??ruleOf(id).boost};
+    if(j.ptval>0) rates[id].ptval=j.ptval;
     if(j.tiers||j.summary){ details[id]={summary:j.summary||"",tiers:Array.isArray(j.tiers)?j.tiers:[]}; }
+    if(Array.isArray(j._flags)&&j._flags.length){ details[id]=details[id]||{summary:"",tiers:[]}; details[id].flags=j._flags; }
+    else if(details[id]) delete details[id].flags;
     checkedAt[id]=Date.now(); persist();
     return true;
   }catch(e){ return false; }
@@ -1101,7 +1114,7 @@ function openCardDetail(id){
   const r=ruleOf(id), cs=capState(id), w=wallet[id];
   document.getElementById("detail-name").textContent=metaOf(id)[1];
 
-  const catLabel={online:"online shopping",dining:"dining & food delivery",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"bills & utilities",general:"other spends"};
+  const catLabel={online:"online shopping",apparel:"apparel & fashion",departmental:"departmental stores",dining:"dining & food delivery",travel:"travel",groceries:"groceries",fuel:"fuel",utilities:"bills & utilities",general:"other spends"};
   const det=details[id];
   let headline, lines=[];
 
@@ -1140,6 +1153,7 @@ function openCardDetail(id){
     lines.push(`<div class="fline"><span class="frate base">${r.rate}%</span><span>back on <b>everything else</b></span></div>`);
   }
   const summaryLine = (det && det.summary) ? `<p class="dsum">${escapeHtml(det.summary)}</p>` : "";
+  const flagLine = (det && det.flags && det.flags.length) ? `<p class="dflag">⚠ Some fetched values looked off and were auto-adjusted. Please double-check this card's rates and edit if needed.</p>` : "";
 
   // cap in plain words
   let capBlock;
@@ -1163,8 +1177,9 @@ function openCardDetail(id){
     <p class="dhead">${headline}</p>
     <div class="frewards">${lines.join("")}</div>
     ${summaryLine}
+    ${flagLine}
     ${capBlock}
-    <p class="dfoot">${billTxt} Reward info ${freshTxt}.</p>
+    <p class="dfoot">${r.ptval?`1 reward point ≈ ₹${r.ptval}. `:""}${billTxt} Reward info ${freshTxt}.</p>
     <div class="addrow" style="margin-top:16px">
       <button class="btn ghost sm" onclick="openEditRules('${id}')">✎ Edit reward details</button>
       <button class="btn ghost sm" onclick="refreshThisCard('${id}')">↻ AI re-draft</button>
@@ -1173,7 +1188,7 @@ function openCardDetail(id){
   openModal("m-detail");
 }
 let editingCardId=null;
-const CAT_LABELS={online:"Online shopping",dining:"Dining & food delivery",travel:"Travel",groceries:"Groceries",fuel:"Fuel",utilities:"Bills & utilities"};
+const CAT_LABELS={online:"Online shopping",apparel:"Apparel & fashion",departmental:"Departmental stores",dining:"Dining & food delivery",travel:"Travel",groceries:"Groceries",fuel:"Fuel",utilities:"Bills & utilities"};
 function openEditRules(id){
   editingCardId=id;
   const r=ruleOf(id), det=details[id]||{summary:"",tiers:[]};
@@ -1190,6 +1205,18 @@ function openEditRules(id){
       <div class="ehdr">Basics</div>
       <div class="erow"><label class="elbl">Base rate (everything else)</label><input class="field mono einp" id="e-base" inputmode="decimal" value="${r.rate??''}" placeholder="1"><span class="epct">%</span></div>
       <div class="erow"><label class="elbl">Monthly reward cap (₹, 0 = none)</label><input class="field mono einp" id="e-cap" inputmode="numeric" value="${r.cap??0}"><span class="epct">₹</span></div>
+      <div class="erow"><label class="elbl">Value of 1 reward point (₹)</label><input class="field mono einp" id="e-ptval" inputmode="decimal" value="${r.ptval??''}" placeholder="1"><span class="epct">₹</span></div>
+      <p class="hint" style="margin:2px 0 0">Only matters for point-based cards. If your card earns cashback or you enter rates as %, leave point value blank.</p>
+    </div>
+    <div class="esec">
+      <div class="ehdr">Points calculator <span class="ehint">optional — converts "points per ₹ spent" into a %</span></div>
+      <div class="calcrow">
+        <input class="field mono" id="calc-pts" inputmode="decimal" placeholder="points" style="width:74px">
+        <span class="calcx">points per ₹</span>
+        <input class="field mono" id="calc-spend" inputmode="decimal" placeholder="spend" style="width:74px">
+        <button class="btn ghost sm" onclick="runPointsCalc()">→ %</button>
+      </div>
+      <p class="hint" id="calc-out" style="margin:6px 0 0">e.g. 2 points per ₹125, point worth ₹1 → fills a category or base rate below.</p>
     </div>
     <div class="esec">
       <div class="ehdr">Rate by category <span class="ehint">leave blank if not boosted</span></div>
@@ -1220,6 +1247,16 @@ function tierEditRow(t,i){
     </div>
   </div>`;
 }
+function runPointsCalc(){
+  const pts=parseFloat(document.getElementById("calc-pts").value);
+  const spend=parseFloat(document.getElementById("calc-spend").value);
+  const ptval=parseFloat(document.getElementById("e-ptval").value)||1;
+  const out=document.getElementById("calc-out");
+  if(!(pts>0)||!(spend>0)){ out.innerHTML="Enter both points and spend."; return; }
+  // rupee reward per 'spend' rupees = pts * ptval ; as a percent of spend:
+  const pct=(pts*ptval/spend)*100;
+  out.innerHTML=`That's about <b>${pct.toFixed(2)}%</b> back (at ₹${ptval}/point). Type this into the matching category or base rate above.`;
+}
 function addTierRow(){
   const list=document.getElementById("tier-list");
   const placeholder=list.querySelector("p.hint"); if(placeholder) placeholder.remove();
@@ -1231,11 +1268,13 @@ function saveEditRules(){
   const id=editingCardId; if(!id) return;
   const base=parseFloat(document.getElementById("e-base").value)||0;
   const cap=parseFloat(document.getElementById("e-cap").value)||0;
+  const ptvalRaw=parseFloat(document.getElementById("e-ptval").value);
   const boost={};
   document.querySelectorAll('#edit-body .einp[data-kind="boost"]').forEach(inp=>{
     const v=parseFloat(inp.value); if(v>0) boost[inp.dataset.cat]=v;
   });
   rates[id]={rate:base,cap,boost};
+  if(ptvalRaw>0) rates[id].ptval=ptvalRaw;
   // tiers
   const tiers=[];
   document.querySelectorAll('#tier-list .tier').forEach(el=>{
